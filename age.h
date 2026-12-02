@@ -12,4 +12,3 @@ void lancer_mode_age(const char* chemin_fichier);
 
 #endif
 
-awk -F';' '$1 ~ /^[0-9]+$/ && $8 ~ /^[0-9]+$/ && ($1 - $8 == 0) && $5 == 1' cy_crash_tech_big_shuffled.csv | head -n 10
