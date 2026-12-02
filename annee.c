@@ -10,35 +10,52 @@ typedef struct {
     int capacite;
 } HistoriqueIds;
 
-// Vérifie si un identifiant d'accident a déjà été comptabilisé pour cette année
-static int id_deja_vu(const HistoriqueIds* hist, const char* id) {
-    for (int i = 0; i < hist->nb_ids; i++) {
-        if (strcmp(hist->ids[i], id) == 0) {
-            return 1;
+// Recherche dichotomique : retourne 1 si l'ID existe déjà, 0 sinon,
+// et place dans *pos_insertion l'indice où l'insérer pour garder le tableau trié
+static int chercher_ou_position(const HistoriqueIds* hist, const char* id, int* pos_insertion) {
+    int gauche = 0;
+    int droite = hist->nb_ids - 1;
+
+    while (gauche <= droite) {
+        int milieu = gauche + (droite - gauche) / 2;
+        int cmp = strcmp(hist->ids[milieu], id);
+
+        if (cmp == 0) {
+            return 1; // Déjà présent
+        } else if (cmp < 0) {
+            gauche = milieu + 1;
+        } else {
+            droite = milieu - 1;
         }
     }
+
+    *pos_insertion = gauche;
     return 0;
 }
 
-// Ajoute un nouvel identifiant d'accident dans l'historique (agrandit le tableau si besoin)
-static void ajouter_id_vu(HistoriqueIds* hist, const char* id) {
+// Insère l'ID à la bonne position pour maintenir le tableau trié
+static void inserer_id_trie(HistoriqueIds* hist, const char* id, int pos) {
     if (hist->nb_ids >= hist->capacite) {
         int nouvelle_capacite = (hist->capacite == 0) ? 1024 : hist->capacite * 2;
         char (*nouveau_tableau)[16] = realloc(hist->ids, (size_t)nouvelle_capacite * sizeof(*nouveau_tableau));
         if (nouveau_tableau == NULL) {
-            perror("Erreur d'allocation memoire pour l'historique des IDs");
+            perror("Erreur d'allocation memoire");
             exit(EXIT_FAILURE);
         }
         hist->ids = nouveau_tableau;
         hist->capacite = nouvelle_capacite;
     }
 
-    strncpy(hist->ids[hist->nb_ids], id, 15);
-    hist->ids[hist->nb_ids][15] = '\0';
+    // Décale les éléments suivants d'une case vers la droite
+    if (pos < hist->nb_ids) {
+        memmove(&hist->ids[pos + 1], &hist->ids[pos], (size_t)(hist->nb_ids - pos) * sizeof(*hist->ids));
+    }
+
+    strncpy(hist->ids[pos], id, 15);
+    hist->ids[pos][15] = '\0';
     hist->nb_ids++;
 }
 
-// Libère la mémoire allouée pour l'historique d'une année
 static void liberer_historique(HistoriqueIds* hist) {
     free(hist->ids);
     hist->ids = NULL;
@@ -47,7 +64,6 @@ static void liberer_historique(HistoriqueIds* hist) {
 }
 
 void initialiser_tableau(DonneesAnnee* tab) {
-    // Initialise les compteurs d'accidents et de gravités à 0 pour les 20 années (2005-2024)
     for (int i = 0; i < 20; i++) {
         tab[i].nb_accidents = 0;
         for (int j = 0; j < 4; j++) {
@@ -62,7 +78,6 @@ void lancer_mode_annee(const char* chemin_fichier) {
     DonneesAnnee annees[20];
     initialiser_tableau(annees);
 
-    // Un historique d'IDs par année (2005 -> index 0, ..., 2024 -> index 19)
     HistoriqueIds historiques[20];
     for (int i = 0; i < 20; i++) {
         historiques[i].ids = NULL;
@@ -72,18 +87,16 @@ void lancer_mode_annee(const char* chemin_fichier) {
 
     DonneesLigne ligne;
 
-    // Parcourt toutes les lignes même si elles ne sont pas triées par accident ou par année
     while (lire_ligne_csv(fichier, &ligne) == 1) {
         if (ligne.annee >= 2005 && ligne.annee <= 2024) {
             int index = ligne.annee - 2005;
+            int pos = 0;
 
-            // Ne compte l'accident qu'une seule fois, même si d'autres lignes de cet accident apparaissent plus loin
-            if (!id_deja_vu(&historiques[index], ligne.id_accident)) {
-                ajouter_id_vu(&historiques[index], ligne.id_accident);
+            if (!chercher_ou_position(&historiques[index], ligne.id_accident, &pos)) {
+                inserer_id_trie(&historiques[index], ligne.id_accident, pos);
                 annees[index].nb_accidents++;
             }
 
-            // Chaque ligne représente un usager : on cumule sa gravité (1..4 -> index 0..3)
             if (ligne.gravite >= 1 && ligne.gravite <= 4) {
                 annees[index].gravite[ligne.gravite - 1]++;
             }
@@ -91,7 +104,6 @@ void lancer_mode_annee(const char* chemin_fichier) {
     }
     fclose(fichier);
 
-    // Libère la mémoire des IDs une fois le fichier entièrement lu
     for (int i = 0; i < 20; i++) {
         liberer_historique(&historiques[i]);
     }
@@ -99,7 +111,6 @@ void lancer_mode_annee(const char* chemin_fichier) {
     char saisie[64];
     int choix = -1;
 
-    // Boucle interactive sécurisée : redemande en cas de saisie invalide sans quitter
     while (choix != 0) {
         printf("\nEntrez une annee entre 2005 et 2024 (0 pour quitter) : ");
         if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
