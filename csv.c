@@ -30,7 +30,7 @@ static char* champ_suivant(char** curseur) {
     return debut;
 }
 
-// Convertit un champ en entier, ou retourne -1 s'il est vide / non numérique
+// Convertit un champ en entier, ou retourne -1 s'il est vide ou non numérique
 static int lire_entier_champ(const char* texte) {
     if (texte == NULL || texte[0] == '\0') {
         return -1;
@@ -81,8 +81,3 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
 
     return 0;
 }
-
-
-head -n 3 cy_crash_tech_big_shuffled.csv
-make clean && make
-./crashTech AGE_DATA cy_crash_tech_big_shuffled.csv
