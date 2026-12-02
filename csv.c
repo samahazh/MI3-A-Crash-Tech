@@ -81,3 +81,8 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
 
     return 0;
 }
+
+
+head -n 3 cy_crash_tech_big_shuffled.csv
+make clean && make
+./crashTech AGE_DATA cy_crash_tech_big_shuffled.csv
