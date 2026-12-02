@@ -82,4 +82,4 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
     return 0;
 }
 
-awk -F';' '$1 ~ /^[0-9]+$/ && $8 ~ /^[0-9]+$/ && ($1 - $8 == 0) { print "Ligne " NR " : " $0 }' cy_crash_tech_big_shuffled.csv | head -n 15
+awk -F';' '$1 ~ /^[0-9]+$/ && $8 ~ /^[0-9]+$/ && ($1 - $8 == 0) && $5 == 1 { print "Ligne " NR " : " $0 }' cy_crash_tech_big_shuffled.csv
