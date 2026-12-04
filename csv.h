@@ -19,5 +19,6 @@ typedef struct {
 
 FILE* ouvrir_fichier_csv(char* nom_fichier);
 int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee);
+int convertir_nombre(char* texte);
 
 #endif
