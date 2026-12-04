@@ -4,11 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct IdVue {
-    char id[16];
-    struct IdVue* suivant;
-} IdVue;
-
 int deja_vu(IdVue* liste, char* id) {
     IdVue* courant = liste;
     while (courant != NULL) {
