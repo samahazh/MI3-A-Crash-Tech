@@ -14,7 +14,7 @@ int main(int argc, char* argv[]) { // Récupère ce que l'utilisateur tape dans 
     if (argc != 3) {
         printf(ROUGE GRAS "\n[ERREUR] Nombre d'arguments invalide.\n" RESET);
         printf(BLEU GRAS "Commande attendue : " RESET GRAS "%s <MODE> <fichier.csv>\n", argv[0]);
-        printf(BLEU GRAS "Modes disponibles : " RESET GRAS "YEAR_DATA" RESET ", " GRAS "AGE_DATA" RESET ", " GRAS "CRASH_DATA\n\n" RESET);
+        printf(BLEU GRAS "Fichier source   : " RESET GRAS "%s\n", argv[2]);
         return 1;
     }
 
