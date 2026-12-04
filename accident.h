@@ -13,12 +13,18 @@ typedef struct Vehicule {
     struct Vehicule* suivant;
 } DonneesVehicule;
 
-typedef struct Accident {
-    long long cle;
-    DonneesVehicule* liste_vehicules;
-    struct Accident* gauche;
-    struct Accident* droite;
-    int equilibre;
-} DonneesAccident;
+//Fonctions AVL utilisees par le mode CRASH_DATA
+DonneesAccident* inserer_accident_avl(
+    DonneesAccident* racine,
+    long long cle,
+    DonneesAccident** trouve
+);
+
+DonneesAccident* rechercher_accident_avl(
+    DonneesAccident* racine,
+    long long cle
+);
 
 void lancer_mode_accident(const char* chemin_fichier);
+
+#endif
