@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type) {
-    // Si la liste est vide ou que l'age va avant le premier element : on cree un maillon en tete
+    // Si la liste est vide ou que l'age va avant le premier element : on cree un maillon
     if (liste == NULL || age < liste->age) {
         DonneesAge* nouveau = malloc(sizeof(DonneesAge));
         if (nouveau == NULL) {
@@ -13,19 +13,22 @@ DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type) 
         }
         nouveau->age = age;
         for (int i = 0; i < 3; i++) {
-            nouveau->genre[i] = 0;
-            nouveau->type_usager[i] = 0;
+            for (int j = 0; j < 3; j++) {
+                nouveau->compteurs[i][j] = 0;
+            }
         }
-        if (genre >= 1 && genre <= 3) nouveau->genre[genre - 1]++;
-        if (type >= 1 && type <= 3) nouveau->type_usager[type - 1]++;
+        if (genre >= 1 && genre <= 3 && type >= 1 && type <= 3) {
+            nouveau->compteurs[genre - 1][type - 1]++;
+        }
         nouveau->suivant = liste;
         return nouveau;
     }
 
-    // Si on est sur le bon age : on met a jour les compteurs
+    // Si le maillon de cet age existe deja : on incremente juste la bonne case
     if (liste->age == age) {
-        if (genre >= 1 && genre <= 3) liste->genre[genre - 1]++;
-        if (type >= 1 && type <= 3) liste->type_usager[type - 1]++;
+        if (genre >= 1 && genre <= 3 && type >= 1 && type <= 3) {
+            liste->compteurs[genre - 1][type - 1]++;
+        }
         return liste;
     }
 
@@ -43,16 +46,92 @@ void liberer_liste_age(DonneesAge* liste) {
     }
 }
 
-void afficher_stats_age(DonneesAge* element) {
-    printf("\n=== Statistiques pour l'age %d ans ===\n", element->age);
-    printf("Repartition par genre :\n");
-    printf("  - Homme (1)        : %d\n", element->genre[0]);
-    printf("  - Femme (2)        : %d\n", element->genre[1]);
-    printf("  - Non renseigne(3) : %d\n", element->genre[2]);
-    printf("Repartition par type d'usager :\n");
-    printf("  - Conducteur (1)   : %d\n", element->type_usager[0]);
-    printf("  - Passager (2)     : %d\n", element->type_usager[1]);
-    printf("  - Pieton (3)       : %d\n", element->type_usager[2]);
+// Calcule le total d'un maillon en fonction des filtres choisis (0 = pas de filtre)
+int compter_pour_age(DonneesAge* element, int filtre_genre, int filtre_type) {
+    int somme = 0;
+    for (int g = 0; g < 3; g++) {
+        if (filtre_genre != 0 && (g + 1) != filtre_genre) {
+            continue;
+        }
+        for (int t = 0; t < 3; t++) {
+            if (filtre_type != 0 && (t + 1) != filtre_type) {
+                continue;
+            }
+            somme = somme + element->compteurs[g][t];
+        }
+    }
+    return somme;
+}
+
+// mode = 1 (pyramide par genre), mode = 2 (pyramide par type d'usager), mode = 3 (pyramide filtree)
+void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre_type) {
+    // 1. Calcul du total general pour pouvoir faire des pourcentages
+    int total_general = 0;
+    DonneesAge* courant = liste;
+    while (courant != NULL) {
+        total_general = total_general + compter_pour_age(courant, filtre_genre, filtre_type);
+        courant = courant->suivant;
+    }
+
+    if (total_general == 0) {
+        printf("\nAucune donnee ne correspond a ces criteres.\n");
+        return;
+    }
+
+    printf("\n=== PYRAMIDE DES AGES (Total : %d victimes) ===\n", total_general);
+    if (mode == 1) {
+        printf("Age | Hommes (%%) | Femmes (%%) | Autre (%%) | Total (%%) | Graphique\n");
+    } else if (mode == 2) {
+        printf("Age | Conduct. (%%) | Passag. (%%) | Pietons (%%) | Total (%%) | Graphique\n");
+    } else {
+        printf("Age | Effectif | Pourcentage | Graphique\n");
+    }
+    printf("------------------------------------------------------------------------\n");
+
+    // 2. Parcours de chaque maillon d'age pour afficher sa ligne
+    courant = liste;
+    while (courant != NULL) {
+        int total_age = compter_pour_age(courant, filtre_genre, filtre_type);
+
+        if (total_age > 0) {
+            double pct_total = (total_age * 100.0) / total_general;
+
+            if (mode == 1) {
+                double pct_h = (compter_pour_age(courant, 1, filtre_type) * 100.0) / total_general;
+                double pct_f = (compter_pour_age(courant, 2, filtre_type) * 100.0) / total_general;
+                double pct_a = (compter_pour_age(courant, 3, filtre_type) * 100.0) / total_general;
+                printf("%3d | %9.2f%% | %9.2f%% | %8.2f%% | %8.2f%% | ", courant->age, pct_h, pct_f, pct_a, pct_total);
+            } else if (mode == 2) {
+                double pct_c = (compter_pour_age(courant, filtre_genre, 1) * 100.0) / total_general;
+                double pct_p = (compter_pour_age(courant, filtre_genre, 2) * 100.0) / total_general;
+                double pct_pi = (compter_pour_age(courant, filtre_genre, 3) * 100.0) / total_general;
+                printf("%3d | %11.2f%% | %10.2f%% | %10.2f%% | %8.2f%% | ", courant->age, pct_c, pct_p, pct_pi, pct_total);
+            } else {
+                printf("%3d | %8d | %10.2f%% | ", courant->age, total_age, pct_total);
+            }
+
+            // Barre visuelle proportionnelle au pourcentage (1 '#' par 0.25%)
+            int nb_diese = (int)(pct_total * 4);
+            for (int i = 0; i < nb_diese; i++) {
+                printf("#");
+            }
+            printf("\n");
+        }
+        courant = courant->suivant;
+    }
+}
+
+int lire_choix_menu(char* message) {
+    char saisie[64];
+    int valeur = -1;
+    printf("%s", message);
+    if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
+        return -1;
+    }
+    if (sscanf(saisie, "%d", &valeur) != 1) {
+        return -1;
+    }
+    return valeur;
 }
 
 void lancer_mode_age(char* chemin_fichier) {
@@ -61,37 +140,43 @@ void lancer_mode_age(char* chemin_fichier) {
     DonneesLigne ligne;
 
     while (lire_ligne_csv(fichier, &ligne) == 1) {
-        if (ligne.annee >= 2005 && ligne.annee <= 2024 && ligne.annee_naissance > 1900) {
+        if (ligne.annee >= 2005 && ligne.annee <= 2024 && ligne.annee_naissance > 0) {
             int age = ligne.annee - ligne.annee_naissance;
-            if (age >= 0 && age <= 120) {
+            if (age >= 0 && age <= 125) {
                 liste = ajouter_ou_maj_age(liste, age, ligne.genre, ligne.type_usager);
             }
         }
     }
     fclose(fichier);
 
-    char saisie[64];
-    int choix = 0;
+    int choix = -1;
+    while (choix != 0) {
+        printf("\n=== MENU PYRAMIDE DES AGES ===\n");
+        printf("1. Statistiques par GENRE (Homme / Femme / Autre)\n");
+        printf("2. Statistiques par TYPE D'USAGER (Conducteur / Passager / Pieton)\n");
+        printf("3. Pyramide avec FILTRES precis (ex: femmes pietonnes)\n");
+        printf("0. Quitter\n");
 
-    while (choix != -1) {
-        printf("\nEntrez un age entre 0 et 120 (-1 pour quitter) : ");
-        if (fgets(saisie, sizeof(saisie), stdin) == NULL) break;
-        if (sscanf(saisie, "%d", &choix) != 1) {
-            printf("Saisie invalide.\n");
-            choix = 0;
-            continue;
-        }
-        if (choix == -1) break;
+        choix = lire_choix_menu("Votre choix : ");
 
-        DonneesAge* courant = liste;
-        while (courant != NULL && courant->age < choix) {
-            courant = courant->suivant;
-        }
-        if (courant != NULL && courant->age == choix) {
-            afficher_stats_age(courant);
-        } else {
-            printf("Aucune donnee pour l'age %d ans.\n", choix);
+        if (choix == 1) {
+            int filtre_type = lire_choix_menu("Filtrer par type d'usager ? (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
+            if (filtre_type < 0 || filtre_type > 3) filtre_type = 0;
+            afficher_pyramide(liste, 1, 0, filtre_type);
+        } else if (choix == 2) {
+            int filtre_genre = lire_choix_menu("Filtrer par genre ? (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
+            if (filtre_genre < 0 || filtre_genre > 3) filtre_genre = 0;
+            afficher_pyramide(liste, 2, filtre_genre, 0);
+        } else if (choix == 3) {
+            int filtre_genre = lire_choix_menu("Filtre genre (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
+            int filtre_type = lire_choix_menu("Filtre type (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
+            if (filtre_genre < 0 || filtre_genre > 3) filtre_genre = 0;
+            if (filtre_type < 0 || filtre_type > 3) filtre_type = 0;
+            afficher_pyramide(liste, 3, filtre_genre, filtre_type);
+        } else if (choix != 0) {
+            printf("Choix invalide.\n");
         }
     }
+
     liberer_liste_age(liste);
 }
