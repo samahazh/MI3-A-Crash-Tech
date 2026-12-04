@@ -1,14 +1,25 @@
 #ifndef AVL_H
 #define AVL_H
 
-#include "csv.h"
+#include "accident.h"
 
 typedef struct Accident {
     long long cle;
-    struct Vehicule* liste_vehicules;
+    DonneesVehicule* liste_vehicules;
     struct Accident* gauche;
     struct Accident* droite;
-    int equilibre;
+    int hauteur;
 } DonneesAccident;
+
+int hauteur_avl(DonneesAccident* noeud);
+int maximum_avl(int a, int b);
+void maj_hauteur_avl(DonneesAccident* noeud);
+
+DonneesAccident* rotation_droite_avl(DonneesAccident* noeud);
+DonneesAccident* rotation_gauche_avl(DonneesAccident* noeud);
+DonneesAccident* equilibrer_avl(DonneesAccident* noeud);
+
+DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long cle);
+DonneesAccident* rechercher_accident_avl(DonneesAccident* racine, long long cle);
 
 #endif

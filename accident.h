@@ -1,3 +1,6 @@
+#ifndef ACCIDENT_H
+#define ACCIDENT_H
+
 typedef struct Victime {
     int age;
     int type_usager;
@@ -13,12 +16,6 @@ typedef struct Vehicule {
     struct Vehicule* suivant;
 } DonneesVehicule;
 
-typedef struct Accident {
-    long long cle;
-    DonneesVehicule* liste_vehicules;
-    struct Accident* gauche;
-    struct Accident* droite;
-    int equilibre;
-} DonneesAccident;
+void lancer_mode_accident(char* chemin_fichier);
 
-void lancer_mode_accident(const char* chemin_fichier);
+#endif

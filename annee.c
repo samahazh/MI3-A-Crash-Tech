@@ -36,11 +36,17 @@ void lancer_mode_annee(char* chemin_fichier) {
     }
     fclose(fichier);
 
+    char saisie[64];
+    char reste;
     int choix = -1;
+
     while (choix != 0) {
         printf(BLEU GRAS "\nEntrez une annee entre 2005 et 2024 (0 pour quitter)" RESET BLEU GRAS " : " RESET);
-        if (scanf("%d", &choix) != 1) {
-            while (getchar() != '\n');
+        if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
+            break;
+        }
+
+        if (sscanf(saisie, "%d %c", &choix, &reste) != 1) {
             printf(ROUGE GRAS "[ERREUR] Saisie invalide. Veuillez entrer un nombre.\n" RESET);
             choix = -1;
             continue;
@@ -53,13 +59,15 @@ void lancer_mode_annee(char* chemin_fichier) {
             printf(CYAN GRAS "====================================================\n" RESET);
             printf(GRAS "Nombre total d'accidents : " RESET VERT "%d\n" RESET, tableau[indice].nb_accidents);
             printf(CYAN "----------------------------------------------------\n" RESET);
-            printf(ROUGE GRAS  "  - Indemnes (1)       : " RESET "%d\n" RESET, tableau[indice].gravite[0]);
-            printf(ROUGE GRAS "  - Tues (2)           : " RESET "%d\n" RESET, tableau[indice].gravite[1]);
-            printf(ROUGE GRAS "  - Blesses graves (3) : " RESET "%d\n" RESET, tableau[indice].gravite[2]);
-            printf(ROUGE GRAS  "  - Blesses legers (4) : " RESET "%d\n" RESET, tableau[indice].gravite[3]);
+            printf(ROUGE GRAS "  - Indemnes       : " RESET "%d\n" RESET, tableau[indice].gravite[0]);
+            printf(ROUGE GRAS "  - Tues           : " RESET "%d\n" RESET, tableau[indice].gravite[1]);
+            printf(ROUGE GRAS "  - Blesses graves : " RESET "%d\n" RESET, tableau[indice].gravite[2]);
+            printf(ROUGE GRAS "  - Blesses legers : " RESET "%d\n" RESET, tableau[indice].gravite[3]);
             printf(CYAN "----------------------------------------------------\n" RESET);
         } else if (choix != 0) {
-            printf(ROUGE "[ERREUR] Annee invalide (doit etre entre 2005 et 2024).\n" RESET);
+            printf(ROUGE GRAS "[ERREUR] Annee invalide (doit etre entre 2005 et 2024).\n" RESET);
         }
     }
+
+    printf(VERT GRAS "\nFermeture du mode YEAR_DATA Au revoir !\n" RESET);
 }

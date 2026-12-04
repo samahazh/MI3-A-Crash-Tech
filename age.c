@@ -75,12 +75,22 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
     }
 
     if (total_general == 0) {
-        printf(JAUNE "\nAucune donnee ne correspond a ces criteres.\n" RESET);
+        printf(ROUGE GRAS "\n[ERREUR] Aucune donnee ne correspond a ces criteres.\n" RESET);
         return;
     }
 
+    char* noms_genres[4] = {"Tous genres", "Hommes", "Femmes", "Autre"};
+    char* noms_types[4] = {"Tous usagers", "Conducteurs", "Passagers", "Pietons"};
+
     printf(CYAN GRAS "\n========================================================================\n" RESET);
     printf(CYAN GRAS "          PYRAMIDE DES AGES (Total : %d victimes)\n" RESET, total_general);
+    if (mode == 1) {
+        printf(VERT GRAS "          Pyramide par GENRE | Filtre : %s\n" RESET, noms_types[filtre_type]);
+    } else if (mode == 2) {
+        printf(VERT GRAS "          Pyramide par TYPE D'USAGER | Filtre : %s\n" RESET, noms_genres[filtre_genre]);
+    } else {
+        printf(VERT GRAS "          Filtres : %s + %s\n" RESET, noms_genres[filtre_genre], noms_types[filtre_type]);
+    }
     printf(CYAN GRAS "========================================================================\n" RESET);
     if (mode == 1) {
         printf(GRAS "Age | Hommes (%%) | Femmes (%%) | Autre (%%) | Total (%%) | Graphique\n" RESET);
@@ -129,11 +139,12 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
 int lire_choix_menu(char* message) {
     char saisie[64];
     int valeur = -1;
+    char reste;
     printf(BLEU GRAS "%s" RESET, message);
     if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
         return -1;
     }
-    if (sscanf(saisie, "%d", &valeur) != 1) {
+    if (sscanf(saisie, "%d %c", &valeur, &reste) != 1) {
         return -1;
     }
     return valeur;
@@ -157,34 +168,49 @@ void lancer_mode_age(char* chemin_fichier) {
     int choix = -1;
     while (choix != 0) {
         printf(CYAN GRAS "\n====================================================\n" RESET);
-        printf(CYAN GRAS "              MENU PYRAMIDE DES AGES                \n" RESET);
+        printf(CYAN GRAS "                       MENU               \n" RESET);
         printf(CYAN GRAS "====================================================\n" RESET);
-        printf(RESET ROUGE  "  1. Statistiques par " RESET ROUGE GRAS "GENRE" RESET " (Homme / Femme / Autre)\n");
-        printf(RESET ROUGE  "  2. Statistiques par " RESET ROUGE GRAS " TYPE D'USAGER " RESET " (Conducteur / Passager / Pieton)\n");
-        printf(RESET ROUGE  "  3. Pyramide avec " RESET ROUGE GRAS " FILTRES PRECIS "\n");
-        printf(RESET ROUGE  "  0. Quitter\n");
+        printf(RESET ROUGE "  1. Pyramide par " RESET ROUGE GRAS "GENRE" RESET " (Homme / Femme / Autre)\n");
+        printf(RESET ROUGE "  2. Pyramide par " RESET ROUGE GRAS " TYPE D'USAGER " RESET " (Conducteur / Passager / Pieton)\n");
+        printf(RESET ROUGE "  3. Pyramide par " RESET ROUGE GRAS " FILTRES PRECIS \n" RESET);
+        printf(RESET ROUGE "  0. Quitter\n" RESET);
         printf(CYAN  "----------------------------------------------------\n" RESET);
 
         choix = lire_choix_menu("Votre choix : ");
 
         if (choix == 1) {
             int filtre_type = lire_choix_menu("Filtrer par type d'usager ? (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
-            if (filtre_type < 0 || filtre_type > 3) filtre_type = 0;
+            while (filtre_type < 0 || filtre_type > 3) {
+                printf(ROUGE GRAS "[ERREUR] Choix invalide (entrez 0, 1, 2 ou 3).\n" RESET);
+                filtre_type = lire_choix_menu("Filtrer par type d'usager ? (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
+            }
             afficher_pyramide(liste, 1, 0, filtre_type);
         } else if (choix == 2) {
             int filtre_genre = lire_choix_menu("Filtrer par genre ? (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
-            if (filtre_genre < 0 || filtre_genre > 3) filtre_genre = 0;
+            while (filtre_genre < 0 || filtre_genre > 3) {
+                printf(ROUGE GRAS "[ERREUR] Choix invalide (entrez 0, 1, 2 ou 3).\n" RESET);
+                filtre_genre = lire_choix_menu("Filtrer par genre ? (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
+            }
             afficher_pyramide(liste, 2, filtre_genre, 0);
         } else if (choix == 3) {
             int filtre_genre = lire_choix_menu("Filtre genre (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
+            while (filtre_genre < 0 || filtre_genre > 3) {
+                printf(ROUGE GRAS "[ERREUR] Choix invalide (entrez 0, 1, 2 ou 3).\n" RESET);
+                filtre_genre = lire_choix_menu("Filtre genre (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
+            }
+
             int filtre_type = lire_choix_menu("Filtre type (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
-            if (filtre_genre < 0 || filtre_genre > 3) filtre_genre = 0;
-            if (filtre_type < 0 || filtre_type > 3) filtre_type = 0;
+            while (filtre_type < 0 || filtre_type > 3) {
+                printf(ROUGE GRAS "[ERREUR] Choix invalide (entrez 0, 1, 2 ou 3).\n" RESET);
+                filtre_type = lire_choix_menu("Filtre type (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
+            }
+
             afficher_pyramide(liste, 3, filtre_genre, filtre_type);
         } else if (choix != 0) {
             printf(ROUGE GRAS "[ERREUR] Choix invalide.\n" RESET);
         }
     }
 
+    printf(VERT GRAS "\nFermeture du mode AGE_DATA. Au revoir !\n" RESET);
     liberer_liste_age(liste);
 }
