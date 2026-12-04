@@ -1,9 +1,11 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "annee.h"
 #include "age.h"
 #include "accident.h"
+#include "couleurs.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 
 int main(int argc, char* argv[]) { // Récupère ce que l'utilisateur tape dans le terminal au lancement du programme
     if (argc != 3) { 
