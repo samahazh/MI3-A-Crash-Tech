@@ -3,14 +3,13 @@
 
 typedef struct DonneesAge {
     int age;
-    int genre[3];
-    int type_usager[3];
+    int compteurs[3][3];
     struct DonneesAge* suivant;
 } DonneesAge;
 
 DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type);
 void liberer_liste_age(DonneesAge* liste);
-void afficher_stats_age(DonneesAge* element);
+void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre_type);
 void lancer_mode_age(char* chemin_fichier);
 
 #endif
