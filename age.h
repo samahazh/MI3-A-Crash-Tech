@@ -8,8 +8,7 @@ typedef struct DonneesAge {
     struct DonneesAge* suivant;
 } DonneesAge;
 
-DonneesAge* creer_maillon_age(int age);
-DonneesAge* chercher_ou_ajouter_age(DonneesAge** liste, int age);
+DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type);
 void liberer_liste_age(DonneesAge* liste);
 void afficher_stats_age(DonneesAge* element);
 void lancer_mode_age(char* chemin_fichier);
