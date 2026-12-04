@@ -6,6 +6,15 @@ typedef struct {
     int gravite[4];
 } DonneesAnnee;
 
+typedef struct IdVue {
+    char id[16];
+    struct IdVue* suivant;
+} IdVue;
+
+int deja_vu(IdVue* liste, char* id);
+IdVue* ajouter_id(IdVue* liste, char* id);
+void liberer_ids(IdVue* liste);
+
 void initialiser_tableau(DonneesAnnee* tab);
 void afficher_stats_annee(DonneesAnnee* tab, int annee);
 void lancer_mode_annee(const char* chemin_fichier);
