@@ -27,28 +27,28 @@ IdVue* ajouter_id(IdVue* liste, char* id) {
 }
 
 void liberer_ids(IdVue* liste) {
-    IdVue* temp;
+    IdVue* temporaire;
     while (liste != NULL) {
-        temp = liste;
+        temporaire = liste;
         liste = liste->suivant;
-        free(temp);
+        free(temporaire);
     }
 }
 
-void initialiser_tableau(DonneesAnnee* tab) {
+void initialiser_tableau(DonneesAnnee* tableau) {
     for (int i = 0; i < 20; i++) {
-        tab[i].nb_accidents = 0;
+        tableau[i].nb_accidents = 0;
         for (int j = 0; j < 4; j++) {
-            tab[i].gravite[j] = 0;
+            tableau[i].gravite[j] = 0;
         }
     }
 }
 
-void lancer_mode_annee(const char* chemin_fichier) {
+void lancer_mode_annee(char* chemin_fichier) {
     FILE* fichier = ouvrir_fichier_csv(chemin_fichier);
 
-    DonneesAnnee tab[20];
-    initialiser_tableau(tab);
+    DonneesAnnee tableau[20];
+    initialiser_tableau(tableau);
 
     IdVue* liste_ids[20];
     for (int i = 0; i < 20; i++) {
@@ -58,15 +58,15 @@ void lancer_mode_annee(const char* chemin_fichier) {
     DonneesLigne ligne;
     while (lire_ligne_csv(fichier, &ligne) == 1) {
         if (ligne.annee >= 2005 && ligne.annee <= 2024) {
-            int i = ligne.annee - 2005;
+            int indice = ligne.annee - 2005;
 
-            if (deja_vu(liste_ids[i], ligne.id_accident) == 0) {
-                liste_ids[i] = ajouter_id(liste_ids[i], ligne.id_accident);
-                tab[i].nb_accidents++;
+            if (deja_vu(liste_ids[indice], ligne.id_accident) == 0) {
+                liste_ids[indice] = ajouter_id(liste_ids[indice], ligne.id_accident);
+                tableau[indice].nb_accidents++;
             }
 
             if (ligne.gravite >= 1 && ligne.gravite <= 4) {
-                tab[i].gravite[ligne.gravite - 1]++;
+                tableau[indice].gravite[ligne.gravite - 1]++;
             }
         }
     }
@@ -90,19 +90,19 @@ void lancer_mode_annee(const char* chemin_fichier) {
             continue;
         }
         if (choix >= 2005 && choix <= 2024) {
-            afficher_stats_annee(tab, choix);
+            afficher_stats_annee(tableau, choix);
         } else if (choix != 0) {
             printf("Annee hors intervalle [2005, 2024].\n");
         }
     }
 }
 
-void afficher_stats_annee(DonneesAnnee* tab, int annee) {
-    int i = annee - 2005;
+void afficher_stats_annee(DonneesAnnee* tableau, int annee) {
+    int indice = annee - 2005;
     printf("\n=== Statistiques pour l'annee %d ===\n", annee);
-    printf("Nombre total d'accidents : %d\n", tab[i].nb_accidents);
-    printf("  - Indemnes (1)       : %d\n", tab[i].gravite[0]);
-    printf("  - Tues (2)           : %d\n", tab[i].gravite[1]);
-    printf("  - Blesses graves (3) : %d\n", tab[i].gravite[2]);
-    printf("  - Blesses legers (4) : %d\n", tab[i].gravite[3]);
+    printf("Nombre total d'accidents : %d\n", tableau[indice].nb_accidents);
+    printf("  - Indemnes (1)       : %d\n", tableau[indice].gravite[0]);
+    printf("  - Tues (2)           : %d\n", tableau[indice].gravite[1]);
+    printf("  - Blesses graves (3) : %d\n", tableau[indice].gravite[2]);
+    printf("  - Blesses legers (4) : %d\n", tableau[indice].gravite[3]);
 }
