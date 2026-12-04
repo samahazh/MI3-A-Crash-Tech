@@ -15,8 +15,8 @@ int deja_vu(IdVue* liste, char* id);
 IdVue* ajouter_id(IdVue* liste, char* id);
 void liberer_ids(IdVue* liste);
 
-void initialiser_tableau(DonneesAnnee* tab);
-void afficher_stats_annee(DonneesAnnee* tab, int annee);
-void lancer_mode_annee(const char* chemin_fichier);
+void initialiser_tableau(DonneesAnnee* tableau);
+void afficher_stats_annee(DonneesAnnee* tableau, int annee);
+void lancer_mode_annee(char* chemin_fichier);
 
 #endif
