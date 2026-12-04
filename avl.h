@@ -11,4 +11,23 @@ typedef struct Accident {
     int equilibre;
 } DonneesAccident;
 
+int hauteur_avl(const DonneesAccident* a);
+int maximum_avl(int a, int b);
+void actualiser_avl(DonneesAccident* a);
+
+DonneesAccident* rotation_droite_avl(DonneesAccident* a);
+DonneesAccident* rotation_gauche_avl(DonneesAccident* a);
+DonneesAccident* equilibrer_avl(DonneesAccident* a);
+
+DonneesAccident* inserer_accident_avl(
+    DonneesAccident* racine,
+    long long cle,
+    DonneesAccident** trouve
+);
+
+DonneesAccident* rechercher_accident_avl(
+    DonneesAccident* racine,
+    long long cle
+);
+
 #endif
