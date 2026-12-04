@@ -3,77 +3,77 @@
 #include <stdlib.h>
 #include <string.h>
 
-FILE* ouvrir_fichier_csv(const char* nom_fichier) {
-    FILE* f = fopen(nom_fichier, "r");
-
-    if (f == NULL) {
+FILE* ouvrir_fichier_csv(char* nom_fichier) {
+    FILE* fichier = fopen(nom_fichier, "r");
+    if (fichier == NULL) {
         printf("Erreur : impossible d'ouvrir le fichier %s\n", nom_fichier);
         exit(1);
     }
-
-    return f;
+    return fichier;
 }
 
-// Découpe la ligne au prochain ';' même si la case est vide
-static char* champ_suivant(char** curseur) {
-    if (*curseur == NULL) {
-        return "";
+// Lit une case de la ligne jusqu'au prochain ';' et fait avancer 'position'
+void lire_case(char* ligne, int* position, char* resultat) {
+    int k = 0;
+
+    while (ligne[*position] != '\0' && ligne[*position] != ';') {
+        resultat[k] = ligne[*position];
+        k++;
+        (*position)++;
     }
-    char* debut = *curseur;
-    char* sep = strchr(debut, ';');
-    if (sep != NULL) {
-        *sep = '\0';
-        *curseur = sep + 1;
-    } else {
-        *curseur = NULL;
+    resultat[k] = '\0';
+
+    // Si on s'est arrete sur un ';', on le saute pour la case suivante
+    if (ligne[*position] == ';') {
+        (*position)++;
     }
-    return debut;
 }
 
-// Convertit un champ en entier, ou retourne -1 s'il est vide ou non numérique
-static int lire_entier_champ(const char* texte) {
-    if (texte == NULL || texte[0] == '\0') {
+// Convertit le texte d'une case en entier (-1 si la case est vide)
+int lire_nombre(char* texte) {
+    if (texte[0] == '\0') {
         return -1;
     }
-    char* fin = NULL;
-    long val = strtol(texte, &fin, 10);
-    if (fin == texte) {
-        return -1;
-    }
-    return (int)val;
+    return atoi(texte);
 }
 
 int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
     char ligne[512];
+    char case_texte[64];
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         ligne[strcspn(ligne, "\r\n")] = '\0';
 
-        // Ignore l'en-tête ou les lignes vides
         if (strncmp(ligne, "year", 4) == 0 || ligne[0] == '\0') {
             continue;
         }
 
-        char* curseur = ligne;
+        int position = 0;
 
-        donnee->annee = lire_entier_champ(champ_suivant(&curseur));
+        lire_case(ligne, &position, case_texte);
+        donnee->annee = lire_nombre(case_texte);
 
-        const char* id_acc = champ_suivant(&curseur);
-        strncpy(donnee->id_accident, id_acc, 15);
-        donnee->id_accident[15] = '\0';
+        lire_case(ligne, &position, donnee->id_accident);
+        lire_case(ligne, &position, donnee->id_vehicule);
 
-        const char* id_veh = champ_suivant(&curseur);
-        strncpy(donnee->id_vehicule, id_veh, 15);
-        donnee->id_vehicule[15] = '\0';
+        lire_case(ligne, &position, case_texte);
+        donnee->emplacement = lire_nombre(case_texte);
 
-        donnee->emplacement     = lire_entier_champ(champ_suivant(&curseur));
-        donnee->type_usager     = lire_entier_champ(champ_suivant(&curseur));
-        donnee->gravite         = lire_entier_champ(champ_suivant(&curseur));
-        donnee->genre           = lire_entier_champ(champ_suivant(&curseur));
-        donnee->annee_naissance = lire_entier_champ(champ_suivant(&curseur));
-        donnee->motif           = lire_entier_champ(champ_suivant(&curseur));
+        lire_case(ligne, &position, case_texte);
+        donnee->type_usager = lire_nombre(case_texte);
 
-        // La ligne est valide tant que l'année et l'ID accident sont présents
+        lire_case(ligne, &position, case_texte);
+        donnee->gravite = lire_nombre(case_texte);
+
+        lire_case(ligne, &position, case_texte);
+        donnee->genre = lire_nombre(case_texte);
+
+        lire_case(ligne, &position, case_texte);
+        donnee->annee_naissance = lire_nombre(case_texte);
+
+        lire_case(ligne, &position, case_texte);
+        donnee->motif = lire_nombre(case_texte);
+
         if (donnee->annee > 0 && donnee->id_accident[0] != '\0') {
             return 1;
         }
@@ -81,5 +81,3 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
 
     return 0;
 }
-
-awk -F';' '$1 ~ /^[0-9]+$/ && $8 ~ /^[0-9]+$/ && ($1 - $8 == 0) && $5 == 1 { print "Ligne " NR " : " $0 }' cy_crash_tech_big_shuffled.csv
