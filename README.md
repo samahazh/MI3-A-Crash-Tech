@@ -41,7 +41,7 @@ Un tableau statique de 20 cases (une case par année).
 * Le nombre total d'accidents distincts sur l'année sélectionnée.
 * La répartition des victimes selon la gravité (Indemnes, Tués, Blessés graves, Blessés légers).
 
-## Mode AGE_DATA (Liste chaînée)
+### Mode AGE_DATA (Liste chaînée)
 
 Ce mode permet d'analyser la répartition par âge des personnes impliquées dans les accidents.   
 
@@ -53,7 +53,7 @@ Une liste chaînée triée par âge croissant, chaque maillon stockant une matri
 * Des pyramides par type d'usager : pourcentages côte à côte (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
 * Des pyramides par filtres précis : effectifs et pourcentages ciblés sur une sous-population précise (ex. : femmes piétonnes).
 
-## Mode CRASH_DATA (Arbre AVL + Listes chaînées)
+### Mode CRASH_DATA (Arbre AVL + Listes chaînées)
 
 Ce mode permet de rechercher un accident précis à partir de son année et de son identifiant de collision.   
 
