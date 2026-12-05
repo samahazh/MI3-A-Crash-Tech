@@ -5,13 +5,13 @@
 Le projet utilise un fichier `Makefile` pour faciliter la compilation :
 
 1. **Compiler le programme :**
-   Ouvrez le terminal dans le dossier du projet et tapez : 'make re'
+   Ouvrez le terminal dans le dossier du projet et tapez : `make re`
 
 2. **Lancer l'application :**
-   Une fois la compilation terminée, exécutez le programme en précisant le mode de traitement souhaité et le chemin du fichier CSV : './crashTech <MODE> <fichier.csv>'
+   Une fois la compilation terminée, exécutez le programme en précisant le mode de traitement souhaité et le chemin du fichier CSV : `./crashTech <MODE> <fichier.csv>`
 
 3. **Nettoyer le dossier :**
-   Pour supprimer l'exécutable généré : 'make clean'
+   Pour supprimer l'exécutable généré : `make clean`
 
 ## Présentation du projet
 
