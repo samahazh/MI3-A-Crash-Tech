@@ -15,11 +15,11 @@ Le projet utilise un fichier `Makefile` pour faciliter la compilation :
 
 ## Présentation du projet
 
-Ce projet consiste à développer une application d'analyse statistique des accidents de la route survenus en France entre 2005 et 2024 en langage C, fonctionnant dans le terminal à partir d'un fichier de données brut au format .csv (plus de 1,28 million d'accidents et près de 2,9 millions de victimes).   
+Ce projet consiste à développer une application d'analyse statistique des accidents de la route survenus en France entre 2005 et 2024 en langage C, fonctionnant dans le terminal à partir d'un fichier de données brut au format .csv (plus de 1,28 million d'accidents).  
 
 **L'objectif principal est de proposer une application permettant de :**
 
-* Charger, filtrer et structurer un volume massif de données routières.
+* Charger, filtrer et structurer un volume massif de données.
 * Consulter les statistiques annuelles d'accidents et de gravité des blessures.
 * Visualiser des pyramides des âges interactives avec filtres combinés.
 * Rechercher instantanément le détail complet d'un accident (véhicules impliqués et victimes associées).
@@ -73,7 +73,7 @@ Ce mode permet de rechercher un accident précis à partir de son année et de s
 
 ---
 
-Projet réalisé par Azhani Samah, Feniche elfenich, Rasamuraly Atcchaya (Équipe MI3 - A) dans le cadre de la matière "Informatique - Pré-Ing 2 - 2026/2027" à CY Tech.
+Projet réalisé par Azhani Samah, Feniche elfenich Leila, Rasamuraly Atcchaya (Équipe MI3 - A) dans le cadre de la matière "Informatique - Pré-Ing 2 - 2026/2027" à CY Tech.
 
    
    
