@@ -6,7 +6,8 @@
 #include "accident.h"
 #include "couleurs.h"
 
-int main(int argc, char* argv[]) { // Récupère ce que l'utilisateur tape dans le terminal au lancement du programme
+// Point d'entrée : attend exactement 2 arguments (mode et chemin du CSV)
+int main(int argc, char* argv[]) {
     printf(CYAN GRAS "\n====================================================\n" RESET);
     printf(CYAN GRAS "       CRASH TECH - ANALYSE SECURITE ROUTIERE       \n" RESET);
     printf(CYAN GRAS "====================================================\n" RESET);
@@ -22,17 +23,17 @@ int main(int argc, char* argv[]) { // Récupère ce que l'utilisateur tape dans 
     printf(BLEU GRAS "Fichier source   : " RESET GRAS "%s\n" RESET, argv[2]);
     printf(CYAN "----------------------------------------------------\n" RESET);
 
-    // Lancement du mode donné (argv[1]) en lui transmettant le chemin du fichier CSV (argv[2])
+    // Délègue le traitement au module correspondant au mode demandé
     if (strcmp(argv[1], "YEAR_DATA") == 0) {
         printf(VERT GRAS "Chargement du mode YEAR_DATA...\n" RESET);
-        lancer_mode_annee(argv[2]); // Lancement du mode YEAR_DATA
+        lancer_mode_annee(argv[2]);
     } else if (strcmp(argv[1], "AGE_DATA") == 0) {
         printf(VERT GRAS "Chargement du mode AGE_DATA...\n" RESET);
-        lancer_mode_age(argv[2]); // Lancement du mode AGE_DATA
+        lancer_mode_age(argv[2]);
     } else if (strcmp(argv[1], "CRASH_DATA") == 0) {
         printf(VERT GRAS "Chargement du mode CRASH_DATA...\n" RESET);
-        lancer_mode_accident(argv[2]); // Lancement du mode CRASH_DATA
-    } else { 
+        lancer_mode_accident(argv[2]);
+    } else {
         printf(ROUGE GRAS "\n[ERREUR] Mode inconnu \n" RESET);
         printf(BLEU "Modes disponibles : " RESET GRAS "YEAR_DATA" RESET ", " GRAS "AGE_DATA" RESET ", " GRAS "CRASH_DATA\n\n" RESET);
         return 1;
