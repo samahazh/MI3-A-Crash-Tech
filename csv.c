@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Ouvre le CSV en lecture seule et quitte le programme en cas d'échec
 FILE* ouvrir_fichier_csv(char* nom_fichier) {
     FILE* fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
@@ -12,6 +13,7 @@ FILE* ouvrir_fichier_csv(char* nom_fichier) {
     return fichier;
 }
 
+// Retourne -1 pour un champ vide afin de distinguer l'absence de valeur d'un 0
 int convertir_nombre(char* texte) {
     if (texte[0] == '\0') {
         return -1;
@@ -19,12 +21,13 @@ int convertir_nombre(char* texte) {
     return atoi(texte);
 }
 
+// Lit la prochaine ligne CSV valide (ignore l'en-tête et les lignes vides) et remplit 'donnee'
 int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
     char ligne[512];
     char colonnes[9][64];
 
     while (fgets(ligne, 512, fichier) != NULL) {
-        // 1. On enleve le retour a la ligne (\n ou \r) a la fin
+        // Supprime les fins de ligne Windows (\r) et Unix (\n)
         int i = 0;
         while (ligne[i] != '\0') {
             if (ligne[i] == '\n' || ligne[i] == '\r') {
@@ -33,12 +36,11 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
             i++;
         }
 
-        // 2. On ignore la ligne vide ou la premiere ligne "year;..."
         if (ligne[0] == '\0' || (ligne[0] == 'y' && ligne[1] == 'e' && ligne[2] == 'a' && ligne[3] == 'r')) {
             continue;
         }
 
-        // 3. On decoupe la ligne en 9 cases a chaque ';'
+        // Découpe la ligne en 9 colonnes séparées par ';'
         int col = 0;
         int lettre = 0;
         for (int j = 0; ligne[j] != '\0' && col < 9; j++) {
@@ -53,7 +55,6 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
         }
         colonnes[col][lettre] = '\0';
 
-        // 4. On range chaque case dans la structure
         donnee->annee           = convertir_nombre(colonnes[0]);
         strcpy(donnee->id_accident, colonnes[1]);
         strcpy(donnee->id_vehicule, colonnes[2]);
@@ -71,4 +72,3 @@ int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
 
     return 0;
 }
-
