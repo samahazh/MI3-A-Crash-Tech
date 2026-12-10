@@ -24,7 +24,7 @@ Ce projet consiste à développer une application d'analyse statistique des acci
 * Visualiser des pyramides des âges interactives avec filtres combinés.
 * Rechercher instantanément le détail complet d'un accident (véhicules impliqués et victimes associées).
   
-Ce projet met en pratique des notions de programmation en C : les tableaux statiques, les listes chaînées triées, les arbres binaires de recherche équilibrés (AVL), l'allocation dynamique et la libération complète de la mémoire.   
+Ce projet met en pratique des notions de programmation en C : les tableaux, les listes chaînées, les arbres binaires de recherche équilibrés (AVL), l'allocation dynamique.   
 
 ---
 
