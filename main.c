@@ -6,7 +6,7 @@
 #include "accident.h"
 #include "couleurs.h"
 
-// Point d'entrée : attend exactement 2 arguments (mode et chemin du CSV)
+// Vérification : attend exactement 2 arguments (mode et fichier CSV)
 int main(int argc, char* argv[]) {
     printf(CYAN GRAS "\n====================================================\n" RESET);
     printf(CYAN GRAS "       CRASH TECH - ANALYSE SECURITE ROUTIERE       \n" RESET);
@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
     printf(BLEU GRAS "Fichier source   : " RESET GRAS "%s\n" RESET, argv[2]);
     printf(CYAN "----------------------------------------------------\n" RESET);
 
-    // Délègue le traitement au module correspondant au mode demandé
+    // Lancement du mode choisi
     if (strcmp(argv[1], "YEAR_DATA") == 0) {
         printf(VERT GRAS "Chargement du mode YEAR_DATA...\n" RESET);
         lancer_mode_annee(argv[2]);
