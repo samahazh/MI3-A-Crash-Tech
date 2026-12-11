@@ -6,6 +6,13 @@
 #include "accident.h"
 #include "couleurs.h"
 
+/*
+- Fonction principale du programme.
+- Vérifie ce qu'on a tapé dans le terminal et lance le mode choisi.
+- Paramètres : argc (nombre de mots tapés), argv (les mots tapés).
+- Renvoie : 0 si ça marche, 1 s'il y a une erreur.
+ */
+
 // Vérification : attend exactement 2 arguments (mode et fichier CSV)
 int main(int argc, char* argv[]) {
     printf(CYAN GRAS "\n====================================================\n" RESET);
