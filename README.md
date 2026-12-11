@@ -11,7 +11,7 @@ Le projet utilise un fichier `Makefile` pour faciliter la compilation :
    Une fois la compilation terminée, exécutez le programme en précisant le mode de traitement souhaité et le chemin du fichier CSV : `./crashTech <MODE> <fichier.csv>`
 
 3. **Nettoyer le dossier :**
-   Pour supprimer l'exécutable généré : `make clean`
+   Pour supprimer les fichiers objets et l'exécutable généré : `make clean`
 
 ## Présentation du projet
 
@@ -19,10 +19,10 @@ Ce projet consiste à développer une application d'analyse statistique des acci
 
 **L'objectif principal est de proposer une application permettant de :**
 
-* Charger, filtrer et structurer un volume massif de données.
-* Consulter les statistiques annuelles d'accidents et de gravité des blessures.
-* Visualiser des pyramides des âges interactives avec filtres combinés.
-* Rechercher instantanément le détail complet d'un accident (véhicules impliqués et victimes associées).
+- Charger, filtrer et structurer un volume massif de données.
+- Consulter les statistiques annuelles d'accidents et de gravité des blessures.
+- Visualiser des pyramides des âges interactives avec filtres combinés.
+- Rechercher instantanément le détail complet d'un accident (véhicules impliqués et victimes associées).
   
 Ce projet met en pratique des notions de programmation en C : les tableaux, les listes chaînées, les arbres binaires de recherche équilibrés (AVL), l'allocation dynamique.   
 
@@ -38,8 +38,8 @@ Ce mode fournit les statistiques globales par année entre 2005 et 2024.
 Un tableau statique de 20 cases (une case par année).
 
 **Il permet de visualiser :**
-* Le nombre total d'accidents distincts sur l'année sélectionnée.
-* La répartition des victimes selon la gravité (Indemnes, Tués, Blessés graves, Blessés légers).
+- Le nombre total d'accidents distincts et la répartition des victimes selon la gravité (Indemnes, Tués, Blessés graves, Blessés légers) sur l'année sélectionnée.
+- Le bilan des pires et meilleures années entre 2005 et 2024 pour chaque catégorie.
 
 ### Mode AGE_DATA (Liste chaînée)
 
@@ -49,9 +49,9 @@ Ce mode permet d'analyser la répartition par âge des personnes impliquées dan
 Une liste chaînée triée par âge croissant, chaque maillon stockant une matrice de compteurs par genre et par type d'usager.
 
 **Il permet de visualiser :**
-* Des pyramides par genre : pourcentages côte à côte (Hommes, Femmes, Autre) et graphique en barres (#), avec filtre optionnel par type d'usager.
-* Des pyramides par type d'usager : pourcentages côte à côte (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
-* Des pyramides par filtres précis : effectifs et pourcentages ciblés sur une sous-population précise (ex. : femmes piétonnes).
+- Des pyramides par genre : pourcentages côte à côte (Hommes, Femmes, Autre) et graphique en barres (#), avec filtre optionnel par type d'usager.
+- Des pyramides par type d'usager : pourcentages côte à côte (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
+- Des pyramides par filtres précis : effectifs et pourcentages ciblés sur une sous-population précise (ex. : femmes piétonnes).
 
 ### Mode CRASH_DATA (Arbre AVL + Listes chaînées)
 
@@ -59,21 +59,19 @@ Ce mode permet de rechercher un accident précis à partir de son année et de s
 
 **Structure utilisée :**
 
-* Un arbre AVL trié par clé unique garantissant une recherche en O(log n).
-* Chaque nœud d'accident contient une liste chaînée triée des véhicules impliqués (identifiant du vehicule et motif de trajet).
-* Chaque véhicule contient une liste chaînée triée des victimes associées (âge, type d'usager, genre et gravité).
+- Un arbre AVL trié par identifiant unique garantissant une recherche en O(log n).
+- Chaque nœud d'accident contient une liste chaînée triée des véhicules impliqués (identifiant du vehicule et motif de trajet).
+- Chaque véhicule contient une liste chaînée triée des victimes associées (âge, type d'usager, genre et gravité).
 
 ---
 
 ## Informations sur le projet :
 
-* Architecture modulaire : le code est divisé en modules pour une meilleure lisibilité (main.c, csv.h/csv.c, annee.h/annee.c, age.h/age.c, accident.h/accident.c, avl.h/avl.c, couleurs.h).
-* Gestion mémoire : toutes les structures allouées dynamiquement (listes chaînées et arbre AVL complet) sont intégralement libérées avant la fermeture du programme.
-* Sécurité et robustesse : contrôle des arguments en ligne de commande, validation des saisies clavier (fgets / sscanf) pour bloquer les entrées invalides, et messages d'erreur.
+- Architecture modulaire : le code est divisé en modules pour une meilleure lisibilité (main.c, csv.h/csv.c, annee.h/annee.c, age.h/age.c, accident.h/accident.c, avl.h/avl.c, couleurs.h).
+- Gestion mémoire : toutes les structures allouées dynamiquement (listes chaînées et arbre AVL complet) sont intégralement libérées avant la fermeture du programme.
+- Sécurité et robustesse : contrôle des arguments en ligne de commande, validation des saisies clavier (fgets / sscanf) pour bloquer les entrées invalides, et messages d'erreur harmonisés.
 
 ---
 
 Projet réalisé par Azhani Samah, Feniche elfenich Leila, Rasamuraly Atcchaya (Équipe MI3 - A) dans le cadre de la matière "Informatique - Pré-Ing 2 - 2026/2027" à CY Tech.
-
-   
    
