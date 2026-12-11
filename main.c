@@ -41,8 +41,8 @@ int main(int argc, char* argv[]) {
         printf(VERT GRAS "Chargement du mode CRASH_DATA...\n" RESET);
         lancer_mode_accident(argv[2]);
     } else {
-        printf(ROUGE GRAS "\n[ERREUR] Mode inconnu \n" RESET);
-        printf(BLEU "Modes disponibles : " RESET GRAS "YEAR_DATA" RESET ", " GRAS "AGE_DATA" RESET ", " GRAS "CRASH_DATA\n\n" RESET);
+        printf(ROUGE GRAS "\n[ERREUR] Mode inconnu.\n" RESET);
+        printf(BLEU GRAS "Modes disponibles : " RESET GRAS "YEAR_DATA" RESET ", " GRAS "AGE_DATA" RESET ", " GRAS "CRASH_DATA\n\n" RESET);
         return 1;
     }
 
