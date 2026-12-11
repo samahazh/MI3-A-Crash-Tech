@@ -3,23 +3,25 @@
 
 #include "accident.h"
 
+// Structure d'un noeud de l'arbre AVL pour stocker un accident
 typedef struct Accident {
-    long long cle;
+    long long identifiant;
     DonneesVehicule* liste_vehicules;
     struct Accident* gauche;
     struct Accident* droite;
-    int hauteur;
+    int equilibre;
 } DonneesAccident;
 
-int hauteur_avl(DonneesAccident* noeud);
+DonneesAccident* creer_noeud_avl(long long identifiant);
+int equilibre_avl(DonneesAccident* noeud);
 int maximum_avl(int a, int b);
-void maj_hauteur_avl(DonneesAccident* noeud);
-
+void maj_equilibre_avl(DonneesAccident* noeud);
 DonneesAccident* rotation_droite_avl(DonneesAccident* noeud);
 DonneesAccident* rotation_gauche_avl(DonneesAccident* noeud);
+DonneesAccident* double_rotation_gauche_avl(DonneesAccident* noeud);
+DonneesAccident* double_rotation_droite_avl(DonneesAccident* noeud);
 DonneesAccident* equilibrer_avl(DonneesAccident* noeud);
-
-DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long cle);
-DonneesAccident* rechercher_accident_avl(DonneesAccident* racine, long long cle);
+DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long identifiant);
+DonneesAccident* rechercher_accident_avl(DonneesAccident* racine, long long identifiant);
 
 #endif

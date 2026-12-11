@@ -4,8 +4,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/*
+- Ajoute un maillon d'âge dans la liste triée ou incrémente ses compteurs s'il existe déjà.
+- Paramètres : la tête de liste, l'âge, le genre et le type d'usager.
+- Renvoie : la nouvelle tête de liste.
+*/
 DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type) {
-    // Si la liste est vide ou que l'age va avant le premier element : on cree un maillon
+    // Creation d'un nouveau maillon si la liste est vide ou si l'age est plus petit :
     if (liste == NULL || age < liste->age) {
         DonneesAge* nouveau = malloc(sizeof(DonneesAge));
         if (nouveau == NULL) {
@@ -13,11 +18,13 @@ DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type) 
             exit(1);
         }
         nouveau->age = age;
+
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 nouveau->compteurs[i][j] = 0;
             }
         }
+
         if (genre >= 1 && genre <= 3 && type >= 1 && type <= 3) {
             nouveau->compteurs[genre - 1][type - 1]++;
         }
@@ -25,7 +32,7 @@ DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type) 
         return nouveau;
     }
 
-    // Si le maillon de cet age existe deja : on incremente juste la bonne case
+    // Mise a jour du maillon s'il existe deja :
     if (liste->age == age) {
         if (genre >= 1 && genre <= 3 && type >= 1 && type <= 3) {
             liste->compteurs[genre - 1][type - 1]++;
@@ -33,11 +40,14 @@ DonneesAge* ajouter_ou_maj_age(DonneesAge* liste, int age, int genre, int type) 
         return liste;
     }
 
-    // Sinon on avance dans la liste
     liste->suivant = ajouter_ou_maj_age(liste->suivant, age, genre, type);
     return liste;
 }
 
+/*
+- Libère toute la mémoire allouée pour la liste chaînée des âges.
+- Paramètres : la tête de liste.
+*/
 void liberer_liste_age(DonneesAge* liste) {
     DonneesAge* temporaire;
     while (liste != NULL) {
@@ -47,9 +57,14 @@ void liberer_liste_age(DonneesAge* liste) {
     }
 }
 
-// Calcule le total d'un maillon en fonction des filtres choisis (0 = pas de filtre)
+/*
+- Calcule le nombre de victimes pour un âge donné selon les filtres choisis.
+- Paramètres : le maillon d'âge, le filtre genre (0 = tous) et le filtre type (0 = tous).
+- Renvoie : le total des victimes correspondant aux filtres.
+*/
 int compter_pour_age(DonneesAge* element, int filtre_genre, int filtre_type) {
     int somme = 0;
+
     for (int g = 0; g < 3; g++) {
         if (filtre_genre != 0 && (g + 1) != filtre_genre) {
             continue;
@@ -64,9 +79,12 @@ int compter_pour_age(DonneesAge* element, int filtre_genre, int filtre_type) {
     return somme;
 }
 
-// mode = 1 (pyramide par genre), mode = 2 (pyramide par type d'usager), mode = 3 (pyramide filtree)
+/*
+- Affiche la pyramide des âges avec les pourcentages et les barres graphiques.
+- Paramètres : la tête de liste, le mode (1=genre, 2=type, 3=filtres précis), le filtre genre et le filtre type.
+*/
 void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre_type) {
-    // 1. Calcul du total general pour pouvoir faire des pourcentages
+    // Calcul du total general des victimes :
     int total_general = 0;
     DonneesAge* courant = liste;
     while (courant != NULL) {
@@ -92,6 +110,7 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
         printf(VERT GRAS "          Filtres : %s + %s\n" RESET, noms_genres[filtre_genre], noms_types[filtre_type]);
     }
     printf(CYAN GRAS "========================================================================\n" RESET);
+
     if (mode == 1) {
         printf(GRAS "Age | Hommes (%%) | Femmes (%%) | Autre (%%) | Total (%%) | Graphique\n" RESET);
     } else if (mode == 2) {
@@ -101,7 +120,7 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
     }
     printf(CYAN "------------------------------------------------------------------------\n" RESET);
 
-    // 2. Parcours de chaque maillon d'age pour afficher sa ligne
+    // Affichage ligne par ligne pour chaque age :
     courant = liste;
     while (courant != NULL) {
         int total_age = compter_pour_age(courant, filtre_genre, filtre_type);
@@ -123,7 +142,7 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
                 printf(BLEU GRAS "%3d" RESET " | %8d | " GRAS "%10.2f%%" RESET " | ", courant->age, total_age, pct_total);
             }
 
-            // Barre visuelle proportionnelle au pourcentage (1 '#' par 0.25%)
+            // Affichage de la barre graphique :
             int nb_diese = (int)(pct_total * 4);
             printf(VERT);
             for (int i = 0; i < nb_diese; i++) {
@@ -136,28 +155,42 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
     printf(CYAN "------------------------------------------------------------------------\n" RESET);
 }
 
+/*
+- Lit un entier saisi par l'utilisateur dans le menu et vérifie qu'il est valide.
+- Paramètres : le message à afficher avant la saisie.
+- Renvoie : l'entier saisi, ou -1 si la saisie est invalide.
+ */
 int lire_choix_menu(char* message) {
     char saisie[64];
     int valeur = -1;
     char reste;
     printf(BLEU GRAS "%s" RESET, message);
+
     if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
         return -1;
     }
+
     if (sscanf(saisie, "%d %c", &valeur, &reste) != 1) {
         return -1;
     }
     return valeur;
 }
 
+/*
+- Fonction principale du mode AGE_DATA.
+- Lit le fichier CSV, construit la liste triée des âges et gère le menu utilisateur.
+- Paramètres : le chemin du fichier CSV.
+*/
 void lancer_mode_age(char* chemin_fichier) {
     FILE* fichier = ouvrir_fichier_csv(chemin_fichier);
     DonneesAge* liste = NULL;
     DonneesLigne ligne;
 
+    // Lecture du fichier CSV et remplissage de la liste :
     while (lire_ligne_csv(fichier, &ligne) == 1) {
         if (ligne.annee >= 2005 && ligne.annee <= 2024 && ligne.annee_naissance > 0) {
             int age = ligne.annee - ligne.annee_naissance;
+
             if (age >= 0 && age <= 125) {
                 liste = ajouter_ou_maj_age(liste, age, ligne.genre, ligne.type_usager);
             }
@@ -165,6 +198,7 @@ void lancer_mode_age(char* chemin_fichier) {
     }
     fclose(fichier);
 
+    // Menu du mode AGE_DATA :
     int choix = -1;
     while (choix != 0) {
         printf(CYAN GRAS "\n====================================================\n" RESET);
@@ -185,6 +219,7 @@ void lancer_mode_age(char* chemin_fichier) {
                 filtre_type = lire_choix_menu("Filtrer par type d'usager ? (0=Tous, 1=Conducteur, 2=Passager, 3=Pieton) : ");
             }
             afficher_pyramide(liste, 1, 0, filtre_type);
+
         } else if (choix == 2) {
             int filtre_genre = lire_choix_menu("Filtrer par genre ? (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
             while (filtre_genre < 0 || filtre_genre > 3) {
@@ -192,6 +227,7 @@ void lancer_mode_age(char* chemin_fichier) {
                 filtre_genre = lire_choix_menu("Filtrer par genre ? (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
             }
             afficher_pyramide(liste, 2, filtre_genre, 0);
+
         } else if (choix == 3) {
             int filtre_genre = lire_choix_menu("Filtre genre (0=Tous, 1=Homme, 2=Femme, 3=Autre) : ");
             while (filtre_genre < 0 || filtre_genre > 3) {
@@ -206,11 +242,13 @@ void lancer_mode_age(char* chemin_fichier) {
             }
 
             afficher_pyramide(liste, 3, filtre_genre, filtre_type);
+
         } else if (choix != 0) {
             printf(ROUGE GRAS "[ERREUR] Choix invalide.\n" RESET);
         }
     }
 
     printf(VERT GRAS "\nFermeture du mode AGE_DATA. Au revoir !\n" RESET);
+
     liberer_liste_age(liste);
 }

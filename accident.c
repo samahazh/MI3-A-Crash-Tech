@@ -6,10 +6,16 @@
 #include <stdlib.h>
 #include <string.h>
 
+/*
+- Cherche un véhicule dans la liste chaînée d'un accident, ou l'ajoute dans l'ordre s'il n'existe pas.
+- Paramètres : l'accident concerné, l'identifiant du véhicule et le motif du trajet.
+- Renvoie : l'adresse du véhicule trouvé ou créé.
+*/
 DonneesVehicule* obtenir_ou_ajouter_vehicule(DonneesAccident* accident, char* id_vehicule, int motif) {
     DonneesVehicule* courant = accident->liste_vehicules;
     DonneesVehicule* precedent = NULL;
 
+    // Recherche de la bonne position dans la liste triee :
     while (courant != NULL && strcmp(courant->id_vehicule, id_vehicule) < 0) {
         precedent = courant;
         courant = courant->suivant;
@@ -19,6 +25,7 @@ DonneesVehicule* obtenir_ou_ajouter_vehicule(DonneesAccident* accident, char* id
         return courant;
     }
 
+    // Creation et insertion du nouveau vehicule :
     DonneesVehicule* nouveau = malloc(sizeof(DonneesVehicule));
     if (nouveau == NULL) {
         printf(ROUGE GRAS "[ERREUR] Erreur d'allocation memoire\n" RESET);
@@ -38,12 +45,17 @@ DonneesVehicule* obtenir_ou_ajouter_vehicule(DonneesAccident* accident, char* id
     return nouveau;
 }
 
+/*
+- Ajoute une victime dans la liste d'un véhicule en la triant par type d'usager.
+- Paramètres : le véhicule concerné, l'âge, le type d'usager, le genre et la gravité.
+*/
 void ajouter_victime(DonneesVehicule* vehicule, int age, int type, int genre, int gravite) {
     DonneesVictime* nouvelle = malloc(sizeof(DonneesVictime));
     if (nouvelle == NULL) {
         printf(ROUGE GRAS "[ERREUR] Erreur d'allocation memoire\n" RESET);
         exit(1);
     }
+
     nouvelle->age = age;
     nouvelle->type_usager = type;
     nouvelle->genre = genre;
@@ -52,6 +64,7 @@ void ajouter_victime(DonneesVehicule* vehicule, int age, int type, int genre, in
     DonneesVictime* courant = vehicule->liste_victimes;
     DonneesVictime* precedent = NULL;
 
+    // Recherche de la position selon le type d'usager :
     while (courant != NULL && courant->type_usager <= type) {
         precedent = courant;
         courant = courant->suivant;
@@ -65,14 +78,20 @@ void ajouter_victime(DonneesVehicule* vehicule, int age, int type, int genre, in
     }
 }
 
+/*
+- Libère toute la mémoire de l'arbre AVL ainsi que les listes de véhicules et de victimes.
+- Paramètres : la racine de l'arbre des accidents.
+*/
 void liberer_arbre_accidents(DonneesAccident* racine) {
     if (racine == NULL) {
         return;
     }
 
+    // Liberation recursive des sous-arbres :
     liberer_arbre_accidents(racine->gauche);
     liberer_arbre_accidents(racine->droite);
 
+    // Liberation des listes chainees de vehicules et de victimes :
     DonneesVehicule* vehicule = racine->liste_vehicules;
     while (vehicule != NULL) {
         DonneesVehicule* vehicule_suivant = vehicule->suivant;
@@ -89,6 +108,11 @@ void liberer_arbre_accidents(DonneesAccident* racine) {
     free(racine);
 }
 
+/*
+- Vérifie qu'un identifiant de collision contient uniquement entre 1 et 8 chiffres et le convertit.
+- Paramètres : le texte saisi et l'adresse où stocker le nombre converti.
+- Renvoie : 1 si l'identifiant est valide, 0 sinon.
+*/
 int convertir_id_collision(char* texte, long long* resultat) {
     long long valeur = 0;
     int longueur = strlen(texte);
@@ -108,6 +132,11 @@ int convertir_id_collision(char* texte, long long* resultat) {
     return 1;
 }
 
+/*
+- Donne le texte correspondant au code du type d'usager.
+- Paramètres : le code du type d'usager.
+- Renvoie : la chaîne de caractères correspondante.
+*/
 char* texte_type_usager(int type) {
     if (type == 1) return "Conducteur";
     if (type == 2) return "Passager";
@@ -115,12 +144,22 @@ char* texte_type_usager(int type) {
     return "Non renseigne";
 }
 
+/*
+- Donne le texte correspondant au code du genre.
+- Paramètres : le code du genre.
+- Renvoie : la chaîne de caractères correspondante.
+*/
 char* texte_genre(int genre) {
     if (genre == 1) return "Masculin";
     if (genre == 2) return "Feminin";
     return "Non renseigne";
 }
 
+/*
+- Donne le texte correspondant au code de gravité.
+- Paramètres : le code de la gravité.
+- Renvoie : la chaîne de caractères correspondante.
+*/
 char* texte_gravite(int gravite) {
     if (gravite == 1) return "Indemne";
     if (gravite == 2) return "Tue";
@@ -129,6 +168,11 @@ char* texte_gravite(int gravite) {
     return "Non renseignee";
 }
 
+/*
+- Donne le texte correspondant au code du motif de déplacement.
+- Paramètres : le code du motif.
+- Renvoie : la chaîne de caractères correspondante.
+*/
 char* texte_motif(int motif) {
     if (motif == 1) return "Domicile-travail";
     if (motif == 2) return "Domicile-ecole";
@@ -139,14 +183,19 @@ char* texte_motif(int motif) {
     return "Autre";
 }
 
+/*
+- Affiche les détails d'un accident avec chacun de ses véhicules et ses victimes.
+- Paramètres : l'accident à afficher.
+*/
 void afficher_accident(DonneesAccident* accident) {
-    long long annee = accident->cle / 100000000LL;
-    long long collision = accident->cle % 100000000LL;
+    long long annee = accident->identifiant / 100000000LL;
+    long long collision = accident->identifiant % 100000000LL;
 
     printf(CYAN GRAS "\n====================================================\n" RESET);
     printf(CYAN GRAS "   DETAILS DE L'ACCIDENT N°%08lld (Annee %lld)\n" RESET, collision, annee);
     printf(CYAN GRAS "====================================================\n" RESET);
 
+    // Parcours des vehicules et de leurs victimes :
     DonneesVehicule* vehicule = accident->liste_vehicules;
     while (vehicule != NULL) {
         printf(CYAN "--------------------------------------------------------------------" RESET);
@@ -172,28 +221,37 @@ void afficher_accident(DonneesAccident* accident) {
     printf(CYAN "--------------------------------------------------------------------\n" RESET);
 }
 
+/*
+- Fonction principale du mode CRASH_DATA.
+- Lit le fichier CSV, construit l'arbre AVL des accidents et gère la recherche utilisateur.
+- Paramètres : le chemin du fichier CSV.
+*/
 void lancer_mode_accident(char* chemin_fichier) {
     FILE* fichier = ouvrir_fichier_csv(chemin_fichier);
 
     DonneesAccident* racine = NULL;
     DonneesLigne ligne;
 
+    // Lecture du fichier CSV et construction de l'arbre AVL :
     while (lire_ligne_csv(fichier, &ligne) == 1) {
         long long collision = 0;
+
         if (ligne.annee >= 2005 && ligne.annee <= 2024 &&
             ligne.id_vehicule[0] != '\0' &&
             convertir_id_collision(ligne.id_accident, &collision) == 1) {
 
-            long long cle = (long long)ligne.annee * 100000000LL + collision;
-            racine = inserer_accident_avl(racine, cle);
-            DonneesAccident* accident = rechercher_accident_avl(racine, cle);
+            long long identifiant = (long long)ligne.annee * 100000000LL + collision;
+            racine = inserer_accident_avl(racine, identifiant);
+            DonneesAccident* accident = rechercher_accident_avl(racine, identifiant);
 
             if (accident != NULL) {
                 DonneesVehicule* vehicule = obtenir_ou_ajouter_vehicule(accident, ligne.id_vehicule, ligne.motif);
+
                 int age = -1;
                 if (ligne.annee_naissance > 0 && ligne.annee_naissance <= ligne.annee) {
                     age = ligne.annee - ligne.annee_naissance;
                 }
+
                 ajouter_victime(vehicule, age, ligne.type_usager, ligne.genre, ligne.gravite);
             }
         }
@@ -204,6 +262,7 @@ void lancer_mode_accident(char* chemin_fichier) {
     char reste;
     int annee = -1;
 
+    // Menu de recherche d'un accident :
     while (annee != 0) {
         printf(CYAN GRAS "\n====================================================\n" RESET);
         printf(CYAN GRAS "              RECHERCHE D'UN ACCIDENT               \n" RESET);
@@ -233,7 +292,11 @@ void lancer_mode_accident(char* chemin_fichier) {
         if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
             break;
         }
-        saisie[strcspn(saisie, "\r\n")] = '\0';
+        for (int i = 0; saisie[i] != '\0'; i++) {
+            if (saisie[i] == '\n' || saisie[i] == '\r') {
+                saisie[i] = '\0';
+            }
+        }
 
         long long collision = 0;
         if (convertir_id_collision(saisie, &collision) == 0) {
@@ -241,8 +304,9 @@ void lancer_mode_accident(char* chemin_fichier) {
             continue;
         }
 
-        long long cle = (long long)annee * 100000000LL + collision;
-        DonneesAccident* accident = rechercher_accident_avl(racine, cle);
+        // Recherche de l'accident correspondant dans l'arbre :
+        long long identifiant = (long long)annee * 100000000LL + collision;
+        DonneesAccident* accident = rechercher_accident_avl(racine, identifiant);
 
         if (accident != NULL) {
             afficher_accident(accident);
@@ -252,5 +316,6 @@ void lancer_mode_accident(char* chemin_fichier) {
     }
 
     printf(VERT GRAS "\nFermeture du mode CRASH_DATA. Au revoir !\n" RESET);
+
     liberer_arbre_accidents(racine);
 }
