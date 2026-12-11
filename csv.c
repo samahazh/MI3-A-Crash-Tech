@@ -1,4 +1,5 @@
 #include "csv.h"
+#include "couleurs.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,11 +9,11 @@
 - Arrête le programme si le fichier n'existe pas.
 - Paramètres : le nom du fichier.
 - Renvoie : le fichier ouvert.
-*/
+ */
 FILE* ouvrir_fichier_csv(char* nom_fichier) {
     FILE* fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
-        printf("Erreur : impossible d'ouvrir le fichier %s\n", nom_fichier);
+        printf(ROUGE GRAS "[ERREUR] Impossible d'ouvrir le fichier %s\n" RESET, nom_fichier);
         exit(1);
     }
     return fichier;
@@ -22,7 +23,7 @@ FILE* ouvrir_fichier_csv(char* nom_fichier) {
 - Transforme un texte en nombre entier.
 - Paramètres : le texte à transformer.
 - Renvoie : le nombre, ou -1 si la case était vide.
-*/
+ */
 int convertir_nombre(char* texte) {
     if (texte[0] == '\0') {
         return -1;
@@ -35,7 +36,7 @@ int convertir_nombre(char* texte) {
 - Saute les lignes vides et la première ligne avec les titres.
 - Paramètres : le fichier ouvert, la structure où on range les infos.
 - Renvoie : 1 si une ligne a été lue, 0 si on est à la fin du fichier.
-*/
+ */
 int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
     char ligne[512];
     char colonnes[9][64];
