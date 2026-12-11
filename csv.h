@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Structure pour stocker les infos d'une ligne du fichier CSV
 typedef struct {
     int annee;
     char id_accident[16];
@@ -18,7 +19,7 @@ typedef struct {
 } DonneesLigne;
 
 FILE* ouvrir_fichier_csv(char* nom_fichier);
-int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee);
 int convertir_nombre(char* texte);
+int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee);
 
 #endif
