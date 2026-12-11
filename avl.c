@@ -3,7 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// Retourne 0 si le pointeur est NULL
+/*
+- Donne la hauteur d'un noeud de l'arbre.
+- Paramètres : le noeud dont on veut la hauteur.
+- Renvoie : la hauteur du noeud, ou 0 s'il n'existe pas.
+*/
 int hauteur_avl(DonneesAccident* noeud) {
     if (noeud == NULL) {
         return 0;
@@ -11,6 +15,11 @@ int hauteur_avl(DonneesAccident* noeud) {
     return noeud->hauteur;
 }
 
+/*
+- Compare deux nombres entiers pour trouver le plus grand.
+- Paramètres : les deux nombres a et b.
+- Renvoie : le plus grand des deux.
+*/
 int maximum_avl(int a, int b) {
     if (a > b) {
         return a;
@@ -18,49 +27,65 @@ int maximum_avl(int a, int b) {
     return b;
 }
 
-// Recalcule la hauteur à partir du plus haut sous-arbre enfant
+/*
+- Met à jour la hauteur d'un noeud en regardant ses deux fils.
+- Paramètres : le noeud à mettre à jour.
+*/
 void maj_hauteur_avl(DonneesAccident* noeud) {
     int gauche = hauteur_avl(noeud->gauche);
     int droite = hauteur_avl(noeud->droite);
     noeud->hauteur = 1 + maximum_avl(gauche, droite);
 }
 
-// Rotation droite pour corriger un déséquilibre à gauche
+/*
+- Effectue une rotation droite sur un noeud de l'arbre AVL.
+- Paramètres : le noeud déséquilibré.
+- Renvoie : la nouvelle racine du sous-arbre.
+*/
 DonneesAccident* rotation_droite_avl(DonneesAccident* noeud) {
     DonneesAccident* pivot = noeud->gauche;
     noeud->gauche = pivot->droite;
     pivot->droite = noeud;
-    // Mettre à jour 'noeud' avant 'pivot' car 'noeud' devient son enfant
+    // On met a jour les hauteurs dans le bon ordre :
     maj_hauteur_avl(noeud);
     maj_hauteur_avl(pivot);
     return pivot;
 }
 
-// Rotation gauche pour corriger un déséquilibre à droite
+/*
+- Effectue une rotation gauche sur un noeud de l'arbre AVL.
+- Paramètres : le noeud déséquilibré.
+- Renvoie : la nouvelle racine du sous-arbre.
+*/
 DonneesAccident* rotation_gauche_avl(DonneesAccident* noeud) {
     DonneesAccident* pivot = noeud->droite;
     noeud->droite = pivot->gauche;
     pivot->gauche = noeud;
+    // On met a jour les hauteurs dans le bon ordre :
     maj_hauteur_avl(noeud);
     maj_hauteur_avl(pivot);
     return pivot;
 }
 
-// Rééquilibre le nœud si |hauteur_gauche - hauteur_droite| > 1
+/*
+- Vérifie l'équilibre d'un noeud et applique les rotations nécessaires.
+- Paramètres : le noeud à vérifier.
+- Renvoie : le noeud équilibré.
+*/
 DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
     maj_hauteur_avl(noeud);
     int equilibre = hauteur_avl(noeud->gauche) - hauteur_avl(noeud->droite);
 
+    // Cas desequilibre a gauche :
     if (equilibre > 1) {
-        // Double rotation si le sous-arbre gauche penche à droite
         if (hauteur_avl(noeud->gauche->gauche) < hauteur_avl(noeud->gauche->droite)) {
             noeud->gauche = rotation_gauche_avl(noeud->gauche);
         }
         return rotation_droite_avl(noeud);
     }
 
+    // Cas desequilibre a droite :
     if (equilibre < -1) {
-        // Double rotation si le sous-arbre droit penche à gauche
         if (hauteur_avl(noeud->droite->droite) < hauteur_avl(noeud->droite->gauche)) {
             noeud->droite = rotation_droite_avl(noeud->droite);
         }
@@ -70,7 +95,12 @@ DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
     return noeud;
 }
 
-// Insère une clé unique dans l'arbre AVL puis rééquilibre au retour de la récursion
+/*
+- Ajoute un nouvel accident dans l'arbre AVL à la bonne place.
+- Rééquilibre l'arbre après l'ajout.
+- Paramètres : la racine de l'arbre, la clé de l'accident.
+- Renvoie : la nouvelle racine de l'arbre.
+ */
 DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long cle) {
     if (racine == NULL) {
         DonneesAccident* nouveau = malloc(sizeof(DonneesAccident));
@@ -86,6 +116,7 @@ DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long cle) {
         return nouveau;
     }
 
+    // Si l'accident existe deja, on ne le rajoute pas :
     if (cle == racine->cle) {
         return racine;
     }
@@ -99,7 +130,11 @@ DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long cle) {
     return equilibrer_avl(racine);
 }
 
-// Recherche itérative d'un nœud par clé (retourne NULL si absent)
+/*
+- Cherche un accident dans l'arbre grâce à sa clé.
+- Paramètres : la racine de l'arbre, la clé recherchée.
+- Renvoie : l'adresse de l'accident trouvé, ou NULL s'il n'existe pas.
+ */
 DonneesAccident* rechercher_accident_avl(DonneesAccident* racine, long long cle) {
     DonneesAccident* courant = racine;
     while (courant != NULL) {
