@@ -13,7 +13,7 @@ FILE* ouvrir_fichier_csv(char* nom_fichier) {
     return fichier;
 }
 
-// Retourne -1 pour un champ vide afin de distinguer l'absence de valeur d'un 0
+// Convertit un texte en entier (-1 si vide)
 int convertir_nombre(char* texte) {
     if (texte[0] == '\0') {
         return -1;
@@ -21,7 +21,7 @@ int convertir_nombre(char* texte) {
     return atoi(texte);
 }
 
-// Lit la prochaine ligne CSV valide (ignore l'en-tête et les lignes vides) et remplit 'donnee'
+// Lit la prochaine ligne CSV valide et remplit 'donnee'
 int lire_ligne_csv(FILE* fichier, DonneesLigne* donnee) {
     char ligne[512];
     char colonnes[9][64];
