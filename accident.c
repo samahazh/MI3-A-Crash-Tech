@@ -168,7 +168,6 @@ char* texte_gravite(int gravite) {
     return "Non renseignee";
 }
 
-
 /*
 - Donne le texte correspondant au code du motif de déplacement.
 - Paramètres : le code du motif.
@@ -189,8 +188,8 @@ char* texte_motif(int motif) {
 - Paramètres : l'accident à afficher.
 */
 void afficher_accident(DonneesAccident* accident) {
-    long long annee = accident->cle / 100000000LL;
-    long long collision = accident->cle % 100000000LL;
+    long long annee = accident->identifiant / 100000000LL;
+    long long collision = accident->identifiant % 100000000LL;
 
     printf(CYAN GRAS "\n====================================================\n" RESET);
     printf(CYAN GRAS "   DETAILS DE L'ACCIDENT N°%08lld (Annee %lld)\n" RESET, collision, annee);
@@ -241,9 +240,9 @@ void lancer_mode_accident(char* chemin_fichier) {
             ligne.id_vehicule[0] != '\0' &&
             convertir_id_collision(ligne.id_accident, &collision) == 1) {
 
-            long long cle = (long long)ligne.annee * 100000000LL + collision;
-            racine = inserer_accident_avl(racine, cle);
-            DonneesAccident* accident = rechercher_accident_avl(racine, cle);
+            long long identifiant = (long long)ligne.annee * 100000000LL + collision;
+            racine = inserer_accident_avl(racine, identifiant);
+            DonneesAccident* accident = rechercher_accident_avl(racine, identifiant);
 
             if (accident != NULL) {
                 DonneesVehicule* vehicule = obtenir_ou_ajouter_vehicule(accident, ligne.id_vehicule, ligne.motif);
@@ -293,7 +292,11 @@ void lancer_mode_accident(char* chemin_fichier) {
         if (fgets(saisie, sizeof(saisie), stdin) == NULL) {
             break;
         }
-        saisie[strcspn(saisie, "\r\n")] = '\0';
+        for (int i = 0; saisie[i] != '\0'; i++) {
+            if (saisie[i] == '\n' || saisie[i] == '\r') {
+                saisie[i] = '\0';
+            }
+        }
 
         long long collision = 0;
         if (convertir_id_collision(saisie, &collision) == 0) {
@@ -302,8 +305,8 @@ void lancer_mode_accident(char* chemin_fichier) {
         }
 
         // Recherche de l'accident correspondant dans l'arbre :
-        long long cle = (long long)annee * 100000000LL + collision;
-        DonneesAccident* accident = rechercher_accident_avl(racine, cle);
+        long long identifiant = (long long)annee * 100000000LL + collision;
+        DonneesAccident* accident = rechercher_accident_avl(racine, identifiant);
 
         if (accident != NULL) {
             afficher_accident(accident);
