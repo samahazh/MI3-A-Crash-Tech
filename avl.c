@@ -113,10 +113,10 @@ DonneesAccident* double_rotation_droite_avl(DonneesAccident* noeud) {
 */
 DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
     maj_equilibre_avl(noeud);
-    int diff = equilibre_avl(noeud->gauche) - equilibre_avl(noeud->droite);
+    int difference = equilibre_avl(noeud->gauche) - equilibre_avl(noeud->droite);
 
     // Cas desequilibre a gauche :
-    if (diff > 1) {
+    if (difference > 1) {
         if (equilibre_avl(noeud->gauche->gauche) < equilibre_avl(noeud->gauche->droite)) {
             return double_rotation_droite_avl(noeud);
         }
@@ -124,7 +124,7 @@ DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
     }
 
     // Cas desequilibre a droite :
-    if (diff < -1) {
+    if (difference < -1) {
         if (equilibre_avl(noeud->droite->droite) < equilibre_avl(noeud->droite->gauche)) {
             return double_rotation_gauche_avl(noeud);
         }
