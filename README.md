@@ -11,7 +11,7 @@ Le projet utilise un fichier `Makefile` pour faciliter la compilation :
    Une fois la compilation terminée, exécutez le programme en précisant le mode de traitement souhaité et le chemin du fichier CSV : `./crashTech <MODE> <fichier.csv>`
 
 3. **Nettoyer le dossier :**
-   Pour supprimer les fichiers objets et l'exécutable généré : `make clean`
+   Pour supprimer l'exécutable généré : `make clean`
 
 ## Présentation du projet
 
@@ -21,7 +21,7 @@ Ce projet consiste à développer une application d'analyse statistique des acci
 
 - Charger, filtrer et structurer un volume massif de données.
 - Consulter les statistiques annuelles d'accidents et de gravité des blessures.
-- Visualiser des pyramides des âges interactives avec filtres combinés.
+- Visualiser des pyramides des âges interactives avec filtres précis.
 - Rechercher instantanément le détail complet d'un accident (véhicules impliqués et victimes associées).
   
 Ce projet met en pratique des notions de programmation en C : les tableaux, les listes chaînées, les arbres binaires de recherche équilibrés (AVL), l'allocation dynamique.   
@@ -49,8 +49,8 @@ Ce mode permet d'analyser la répartition par âge des personnes impliquées dan
 Une liste chaînée triée par âge croissant, chaque maillon stockant une matrice de compteurs par genre et par type d'usager.
 
 **Il permet de visualiser :**
-- Des pyramides par genre : pourcentages côte à côte (Hommes, Femmes, Autre) et graphique en barres (#), avec filtre optionnel par type d'usager.
-- Des pyramides par type d'usager : pourcentages côte à côte (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
+- Des pyramides par genre : pourcentages (Hommes, Femmes, Autre) et graphique en barres (#), avec filtre optionnel par type d'usager.
+- Des pyramides par type d'usager : pourcentages (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
 - Des pyramides par filtres précis : effectifs et pourcentages ciblés sur une sous-population précise (ex. : femmes piétonnes).
 
 ### Mode CRASH_DATA (Arbre AVL + Listes chaînées)
@@ -68,8 +68,8 @@ Ce mode permet de rechercher un accident précis à partir de son année et de s
 ## Informations sur le projet :
 
 - Architecture modulaire : le code est divisé en modules pour une meilleure lisibilité (main.c, csv.h/csv.c, annee.h/annee.c, age.h/age.c, accident.h/accident.c, avl.h/avl.c, couleurs.h).
-- Gestion mémoire : toutes les structures allouées dynamiquement (listes chaînées et arbre AVL complet) sont intégralement libérées avant la fermeture du programme.
-- Sécurité et robustesse : contrôle des arguments en ligne de commande, validation des saisies clavier (fgets / sscanf) pour bloquer les entrées invalides, et messages d'erreur harmonisés.
+- Gestion mémoire : toutes les structures allouées dynamiquement (listes chaînées et arbre AVL) sont intégralement libérées avant la fermeture du programme.
+- Sécurité et robustesse : contrôle des saisies clavier (fgets / sscanf) pour bloquer les entrées invalides.
 
 ---
 
