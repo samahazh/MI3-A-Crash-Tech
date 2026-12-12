@@ -11,7 +11,7 @@ Le projet utilise un fichier `Makefile` pour faciliter la compilation :
    Une fois la compilation terminée, exécutez le programme en précisant le mode de traitement souhaité et le chemin du fichier CSV : `./crashTech <MODE> <fichier.csv>`
 
 3. **Nettoyer le dossier :**
-   Pour supprimer les fichiers objets et l'exécutable généré : `make clean`
+   Pour supprimer l'exécutable généré : `make clean`
 
 ## Présentation du projet
 
@@ -49,8 +49,8 @@ Ce mode permet d'analyser la répartition par âge des personnes impliquées dan
 Une liste chaînée triée par âge croissant, chaque maillon stockant une matrice de compteurs par genre et par type d'usager.
 
 **Il permet de visualiser :**
-- Des pyramides par genre : pourcentages côte à côte (Hommes, Femmes, Autre) et graphique en barres (#), avec filtre optionnel par type d'usager.
-- Des pyramides par type d'usager : pourcentages côte à côte (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
+- Des pyramides par genre : pourcentages (Hommes, Femmes, Autre) et graphique en barres (#), avec filtre optionnel par type d'usager.
+- Des pyramides par type d'usager : pourcentages (Conducteurs, Passagers, Piétons) et graphique en barres (#), avec filtre optionnel par genre.
 - Des pyramides par filtres précis : effectifs et pourcentages ciblés sur une sous-population précise (ex. : femmes piétonnes).
 
 ### Mode CRASH_DATA (Arbre AVL + Listes chaînées)
