@@ -80,19 +80,19 @@ void ajouter_victime(DonneesVehicule* vehicule, int age, int type, int genre, in
 
 /*
 - Libère toute la mémoire de l'arbre AVL ainsi que les listes de véhicules et de victimes.
-- Paramètres : la racine de l'arbre des accidents.
+- Paramètres : le nœud courant de l'arbre des accidents.
 */
-void liberer_arbre_accidents(DonneesAccident* racine) {
-    if (racine == NULL) {
+void liberer_arbre_accidents(DonneesAccident* noeud) {
+    if (noeud == NULL) {
         return;
     }
 
     // Liberation recursive des sous-arbres :
-    liberer_arbre_accidents(racine->gauche);
-    liberer_arbre_accidents(racine->droite);
+    liberer_arbre_accidents(noeud->gauche);
+    liberer_arbre_accidents(noeud->droite);
 
     // Liberation des listes chainees de vehicules et de victimes :
-    DonneesVehicule* vehicule = racine->liste_vehicules;
+    DonneesVehicule* vehicule = noeud->liste_vehicules;
     while (vehicule != NULL) {
         DonneesVehicule* vehicule_suivant = vehicule->suivant;
         DonneesVictime* victime = vehicule->liste_victimes;
@@ -105,7 +105,7 @@ void liberer_arbre_accidents(DonneesAccident* racine) {
         vehicule = vehicule_suivant;
     }
 
-    free(racine);
+    free(noeud);
 }
 
 /*
@@ -240,9 +240,9 @@ void lancer_mode_accident(char* chemin_fichier) {
             ligne.id_vehicule[0] != '\0' &&
             convertir_id_collision(ligne.id_accident, &collision) == 1) {
 
-            long long identifiant = (long long)ligne.annee * 100000000LL + collision;
-            racine = inserer_accident_avl(racine, identifiant);
-            DonneesAccident* accident = rechercher_accident_avl(racine, identifiant);
+            long long numero_accident = (long long)ligne.annee * 100000000LL + collision;
+            racine = inserer_accident_avl(racine, numero_accident);
+            DonneesAccident* accident = rechercher_accident_avl(racine, numero_accident);
 
             if (accident != NULL) {
                 DonneesVehicule* vehicule = obtenir_ou_ajouter_vehicule(accident, ligne.id_vehicule, ligne.motif);
@@ -305,8 +305,8 @@ void lancer_mode_accident(char* chemin_fichier) {
         }
 
         // Recherche de l'accident correspondant dans l'arbre :
-        long long identifiant = (long long)annee * 100000000LL + collision;
-        DonneesAccident* accident = rechercher_accident_avl(racine, identifiant);
+        long long numero_accident = (long long)annee * 100000000LL + collision;
+        DonneesAccident* accident = rechercher_accident_avl(racine, numero_accident);
 
         if (accident != NULL) {
             afficher_accident(accident);
