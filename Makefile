@@ -4,6 +4,9 @@ EXEC = crashTech
 # Liste des fichiers sources à compiler :
 SRC = main.c csv.c annee.c age.c accident.c avl.c
 
+# Liste des fichiers d'en-tête :
+HDR = csv.h annee.h age.h accident.h avl.h couleurs.h
+
 # Compilateur ("gcc") :
 CC = gcc
 
@@ -14,7 +17,7 @@ CFLAGS = -Wall -Wextra -std=c11
 all: $(EXEC)
 
 # Compile les fichiers sources en un seul programme :
-$(EXEC): $(SRC)
+$(EXEC): $(SRC) $(HDR)
 	$(CC) $(CFLAGS) $(SRC) -o $(EXEC)
 
 # Supprime l'exécutable généré :
@@ -23,4 +26,3 @@ clean:
 
 # Nettoie tout et recompile :
 re: clean all
-
