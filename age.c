@@ -126,24 +126,24 @@ void afficher_pyramide(DonneesAge* liste, int mode, int filtre_genre, int filtre
         int total_age = compter_pour_age(courant, filtre_genre, filtre_type);
 
         if (total_age > 0) {
-            double pct_total = (total_age * 100.0) / total_general;
+            double pourcentage_total = (total_age * 100.0) / total_general;
 
             if (mode == 1) {
-                double pct_h = (compter_pour_age(courant, 1, filtre_type) * 100.0) / total_general;
-                double pct_f = (compter_pour_age(courant, 2, filtre_type) * 100.0) / total_general;
-                double pct_a = (compter_pour_age(courant, 3, filtre_type) * 100.0) / total_general;
-                printf(BLEU GRAS "%3d" RESET " | %9.2f%% | %9.2f%% | %8.2f%% | " GRAS "%8.2f%%" RESET " | ", courant->age, pct_h, pct_f, pct_a, pct_total);
+                double pourcentage_h = (compter_pour_age(courant, 1, filtre_type) * 100.0) / total_general;
+                double pourcentage_f = (compter_pour_age(courant, 2, filtre_type) * 100.0) / total_general;
+                double pourcentage_a = (compter_pour_age(courant, 3, filtre_type) * 100.0) / total_general;
+                printf(BLEU GRAS "%3d" RESET " | %9.2f%% | %9.2f%% | %8.2f%% | " GRAS "%8.2f%%" RESET " | ", courant->age, pourcentage_h, pourcentage_f, pourcentage_a, pourcentage_total);
             } else if (mode == 2) {
-                double pct_c = (compter_pour_age(courant, filtre_genre, 1) * 100.0) / total_general;
-                double pct_p = (compter_pour_age(courant, filtre_genre, 2) * 100.0) / total_general;
-                double pct_pi = (compter_pour_age(courant, filtre_genre, 3) * 100.0) / total_general;
-                printf(BLEU GRAS "%3d" RESET " | %11.2f%% | %10.2f%% | %10.2f%% | " GRAS "%8.2f%%" RESET " | ", courant->age, pct_c, pct_p, pct_pi, pct_total);
+                double pourcentage_c = (compter_pour_age(courant, filtre_genre, 1) * 100.0) / total_general;
+                double pourcentage_p = (compter_pour_age(courant, filtre_genre, 2) * 100.0) / total_general;
+                double pourcentage_pi = (compter_pour_age(courant, filtre_genre, 3) * 100.0) / total_general;
+                printf(BLEU GRAS "%3d" RESET " | %11.2f%% | %10.2f%% | %10.2f%% | " GRAS "%8.2f%%" RESET " | ", courant->age, pourcentage_c, pourcentage_p, pourcentage_pi, pourcentage_total);
             } else {
-                printf(BLEU GRAS "%3d" RESET " | %8d | " GRAS "%10.2f%%" RESET " | ", courant->age, total_age, pct_total);
+                printf(BLEU GRAS "%3d" RESET " | %8d | " GRAS "%10.2f%%" RESET " | ", courant->age, total_age, pourcentage_total);
             }
 
             // Affichage de la barre graphique :
-            int nb_diese = (int)(pct_total * 4);
+            int nb_diese = (int)(pourcentage_total * 4);
             printf(VERT);
             for (int i = 0; i < nb_diese; i++) {
                 printf("#");

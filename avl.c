@@ -8,13 +8,13 @@
 - Paramètres : l'identifiant unique de l'accident.
 - Renvoie : l'adresse du nouveau noeud créé.
 */
-DonneesAccident* creer_noeud_avl(long long identifiant) {
+DonneesAccident* creer_noeud_avl(long long numero_accident) {
     DonneesAccident* nouveau = malloc(sizeof(DonneesAccident));
     if (nouveau == NULL) {
         printf(ROUGE GRAS "[ERREUR] Erreur d'allocation memoire\n" RESET);
         exit(1);
     }
-    nouveau->identifiant = identifiant;
+    nouveau->identifiant = numero_accident;
     nouveau->liste_vehicules = NULL;
     nouveau->gauche = NULL;
     nouveau->droite = NULL;
@@ -113,10 +113,10 @@ DonneesAccident* double_rotation_droite_avl(DonneesAccident* noeud) {
 */
 DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
     maj_equilibre_avl(noeud);
-    int diff = equilibre_avl(noeud->gauche) - equilibre_avl(noeud->droite);
+    int difference = equilibre_avl(noeud->gauche) - equilibre_avl(noeud->droite);
 
     // Cas desequilibre a gauche :
-    if (diff > 1) {
+    if (difference > 1) {
         if (equilibre_avl(noeud->gauche->gauche) < equilibre_avl(noeud->gauche->droite)) {
             return double_rotation_droite_avl(noeud);
         }
@@ -124,7 +124,7 @@ DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
     }
 
     // Cas desequilibre a droite :
-    if (diff < -1) {
+    if (difference < -1) {
         if (equilibre_avl(noeud->droite->droite) < equilibre_avl(noeud->droite->gauche)) {
             return double_rotation_gauche_avl(noeud);
         }
@@ -136,42 +136,42 @@ DonneesAccident* equilibrer_avl(DonneesAccident* noeud) {
 
 /*
 - Ajoute un nouvel accident dans l'arbre AVL à la bonne place et rééquilibre l'arbre.
-- Paramètres : la racine de l'arbre, l'identifiant de l'accident.
-- Renvoie : la nouvelle racine de l'arbre.
+- Paramètres : le noeud de l'arbre, l'identifiant de l'accident.
+- Renvoie : le noeud mis à jour.
 */
-DonneesAccident* inserer_accident_avl(DonneesAccident* racine, long long identifiant) {
-    if (racine == NULL) {
-        return creer_noeud_avl(identifiant);
+DonneesAccident* inserer_accident_avl(DonneesAccident* noeud, long long numero_accident) {
+    if (noeud == NULL) {
+        return creer_noeud_avl(numero_accident);
     }
 
     // Si l'accident existe deja, on ne le rajoute pas :
-    if (identifiant == racine->identifiant) {
-        return racine;
+    if (numero_accident == noeud->identifiant) {
+        return noeud;
     }
 
-    if (identifiant < racine->identifiant) {
-        racine->gauche = inserer_accident_avl(racine->gauche, identifiant);
+    if (numero_accident < noeud->identifiant) {
+        noeud->gauche = inserer_accident_avl(noeud->gauche, numero_accident);
     } else {
-        racine->droite = inserer_accident_avl(racine->droite, identifiant);
+        noeud->droite = inserer_accident_avl(noeud->droite, numero_accident);
     }
 
-    return equilibrer_avl(racine);
+    return equilibrer_avl(noeud);
 }
 
 /*
-- Cherche récursivement un accident dans l'arbre grâce à son identifiant.
-- Paramètres : la racine de l'arbre, l'identifiant recherché.
+- Cherche un accident dans l'arbre grâce à son identifiant.
+- Paramètres : le noeud de l'arbre, l'identifiant recherché.
 - Renvoie : l'adresse de l'accident trouvé, ou NULL s'il n'existe pas.
 */
-DonneesAccident* rechercher_accident_avl(DonneesAccident* racine, long long identifiant) {
-    if (racine == NULL) {
+DonneesAccident* rechercher_accident_avl(DonneesAccident* noeud, long long numero_accident) {
+    if (noeud == NULL) {
         return NULL;
     }
-    if (identifiant == racine->identifiant) {
-        return racine;
+    if (numero_accident == noeud->identifiant) {
+        return noeud;
     }
-    if (identifiant < racine->identifiant) {
-        return rechercher_accident_avl(racine->gauche, identifiant);
+    if (numero_accident < noeud->identifiant) {
+        return rechercher_accident_avl(noeud->gauche, numero_accident);
     }
-    return rechercher_accident_avl(racine->droite, identifiant);
+    return rechercher_accident_avl(noeud->droite, numero_accident);
 }

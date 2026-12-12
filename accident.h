@@ -22,7 +22,7 @@ typedef struct Accident DonneesAccident;
 
 DonneesVehicule* obtenir_ou_ajouter_vehicule(DonneesAccident* accident, char* id_vehicule, int motif);
 void ajouter_victime(DonneesVehicule* vehicule, int age, int type, int genre, int gravite);
-void liberer_arbre_accidents(DonneesAccident* racine);
+void liberer_arbre_accidents(DonneesAccident* noeud);
 int convertir_id_collision(char* texte, long long* resultat);
 char* texte_type_usager(int type);
 char* texte_genre(int genre);
