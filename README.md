@@ -21,7 +21,7 @@ Ce projet consiste à développer une application d'analyse statistique des acci
 
 - Charger, filtrer et structurer un volume massif de données.
 - Consulter les statistiques annuelles d'accidents et de gravité des blessures.
-- Visualiser des pyramides des âges interactives avec filtres combinés.
+- Visualiser des pyramides des âges interactives avec filtres précis.
 - Rechercher instantanément le détail complet d'un accident (véhicules impliqués et victimes associées).
   
 Ce projet met en pratique des notions de programmation en C : les tableaux, les listes chaînées, les arbres binaires de recherche équilibrés (AVL), l'allocation dynamique.   
