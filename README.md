@@ -60,7 +60,7 @@ Ce mode permet de rechercher un accident précis à partir de son année et de s
 **Structure utilisée :**
 
 - Un arbre AVL trié par identifiant unique garantissant une recherche en O(log n).
-- Chaque nœud d'accident contient une liste chaînée triée des véhicules impliqués (identifiant du vehicule et motif de trajet).
+- Chaque nœud d'accident contient une liste chaînée triée des véhicules impliqués (identifiant du véhicule et motif de trajet).
 - Chaque véhicule contient une liste chaînée triée des victimes associées (âge, type d'usager, genre et gravité).
 
 ---
