@@ -69,7 +69,7 @@ Ce mode permet de rechercher un accident précis à partir de son année et de s
 
 - Architecture modulaire : le code est divisé en modules pour une meilleure lisibilité (main.c, csv.h/csv.c, annee.h/annee.c, age.h/age.c, accident.h/accident.c, avl.h/avl.c, couleurs.h).
 - Gestion mémoire : toutes les structures allouées dynamiquement (listes chaînées et arbre AVL) sont intégralement libérées avant la fermeture du programme.
-- Sécurité et robustesse : contrôle des arguments, des saisies clavier (fgets / sscanf) pour bloquer les entrées invalides.
+- Sécurité et robustesse : contrôle des saisies clavier (fgets / sscanf) pour bloquer les entrées invalides.
 
 ---
 
